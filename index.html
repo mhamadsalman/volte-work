@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volte · Websites that turn heads</title>
+<meta name="claude:search" content="Volte studio website. A white page opens a rounded card with a glowing crystal cube; scrolling plays a film in which the cube shatters and its crystals rebuild as a human bust while the card grows to full screen. Below it: six live concept websites (each opens the real working site in a sheet), how the studio works and a contact block. White with a gold to orange accent.">
+<meta name="description" content="Volte is a motion and 3D web studio. Websites that turn heads, designed phone-first around the one second people remember.">
+<meta property="og:title" content="Volte · Websites that turn heads"><meta property="og:description" content="A motion and 3D web studio. One idea, built to move.">
+<meta property="og:image" content="ks/end.jpg"><meta property="og:image:alt" content="A human bust made of crystals"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22vih%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD58A%22%20stop-opacity%3D%22.95%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23F3C56B%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F3C56B%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%22vid%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F3C56B%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E8873C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M60%2C14%20L100%2C37%20L60%2C60%20L20%2C37%20Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23FFFFFF%22/%3E%3Cpath%20d%3D%22M20%2C37%20L60%2C60%20L60%2C106%20L20%2C83%20Z%22%20fill%3D%22%23F1EBE3%22%20stroke%3D%22%23F1EBE3%22/%3E%3Cpath%20d%3D%22M60%2C60%20L100%2C37%20L100%2C83%20L60%2C106%20Z%22%20fill%3D%22%23E3DACE%22%20stroke%3D%22%23E3DACE%22/%3E%3C/g%3E%3Cpath%20d%3D%22M60%2C11.5%20L102.5%2C36%20L102.5%2C84.5%20L60%2C108.5%20L17.5%2C84.5%20L17.5%2C36%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D9CFC2%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2262%22%20r%3D%2230%22%20fill%3D%22url%28%23vih%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2262%22%20r%3D%2210%22%20fill%3D%22url%28%23vid%29%22/%3E%3C/svg%3E">
+<script src="afford.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Volte","description":"Motion and 3D web studio","email":"hello@volte.studio"}</script>
+<script>
+  /* Runs before first paint. Drops the intro entirely for viewers who prefer
+     reduced motion, so nothing ever starts hidden for them, and pins the page
+     to the top on reload so the intro always composes from a blank state. */
+  (function(){
+    try{
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.remove('intro');
+    }catch(e){}
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1A1E;
+  --slate:#7C819B;
+  --slate-soft:#8B90A8;
+
+  --nav-h:88px;
+  --card-gap:24px;     /* inset of the hero card, left / right / top */
+  --card-r:16px;       /* hero card corner radius                   */
+  --pad:24px;          /* padding inside the card / page gutter     */
+  --r-btn:8px;         /* buttons are lightly rounded, not pills    */
+  --r-card:12px;
+
+  /* driven per-frame from JS as the card expands to full bleed */
+  --inset-x:24px;
+  --inset-t:96px;
+  --radius:16px;
+  --nav-ink:#1A1A1E;
+  --nav-accent:#8B90A8;
+  --nav-icon:#7C819B;
+  --pill-bg:#7C819B;
+  --pill-ink:#FFFFFF;
+
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:#FFFFFF;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overscroll-behavior-y:none;
+}
+
+/* ---------- hero media: an inset card that grows to full bleed ---------- */
+.stage{
+  position:fixed;
+  top:var(--inset-t);
+  left:var(--inset-x);
+  right:var(--inset-x);
+  bottom:0;                                   /* card bleeds off the bottom */
+  overflow:hidden;
+  z-index:0;
+  border-radius:var(--radius) var(--radius) 0 0;
+  background:#8F96AD;
+}
+#bgv{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  background:#8F96AD;
+}
+/* soft scrims so white type stays legible over the bright crystal */
+.scrim{position:absolute;inset:0;pointer-events:none;z-index:1}
+.scrim.top{background:linear-gradient(to bottom,rgba(32,36,50,.30) 0%,rgba(32,36,50,.08) 26%,rgba(32,36,50,0) 46%)}
+.scrim.bottom{background:linear-gradient(to top,rgba(32,36,50,.40) 0%,rgba(32,36,50,.12) 30%,rgba(32,36,50,0) 56%)}
+
+/* ---------- nav: white over the card, inverts once the video goes full ---------- */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  min-height:var(--nav-h);
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(18px,2vw,26px);
+  padding-top:env(safe-area-inset-top);
+  /* the nav itself never paints a background — in section 1 the white behind it
+     is simply the page showing around the inset card */
+  background:transparent;
+  transition:none;
+}
+.logo{
+  font-size:clamp(19px,1.6vw,23px);
+  font-weight:400;
+  letter-spacing:-.018em;
+  color:var(--nav-ink);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.logo span{color:var(--nav-accent)}
+.nav-right{display:flex;align-items:center;gap:clamp(14px,1.8vw,26px)}
+
+.pill{
+  font-family:var(--sans);
+  font-size:14px;
+  font-weight:400;
+  letter-spacing:-.005em;
+  color:var(--pill-ink);
+  background:var(--pill-bg);
+  border:0;
+  border-radius:var(--r-btn);
+  padding:11px 21px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:filter .25s ease,transform .25s ease;
+}
+.pill:hover{filter:brightness(.94);transform:translateY(-1px)}
+
+.menu{
+  display:flex;align-items:center;gap:11px;
+  background:none;border:0;cursor:pointer;padding:6px 2px;
+  color:var(--nav-ink);
+  font-family:var(--sans);font-size:14px;font-weight:400;
+}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.menu-grid i{width:10px;height:10px;background:var(--nav-icon);border-radius:2.5px;display:block}
+
+/* ---------- scenes ---------- */
+.scenes{position:fixed;inset:0;z-index:20;pointer-events:none}
+.scene{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  /* NOTE: no will-change here. will-change on opacity/transform/filter makes
+     this element a backdrop root, which would cut the cards' backdrop-filter
+     off from the video behind them. The JS also snaps transform/filter back to
+     `none` once a scene settles, for the same reason. */
+}
+/* scene 1 lives inside the card, so its box follows the card as it expands */
+#scene1{
+  top:calc(var(--inset-t) + var(--pad) + 6px);
+  left:calc(var(--inset-x) + var(--pad));
+  right:calc(var(--inset-x) + var(--pad));
+  bottom:var(--pad);
+}
+/* scene 2 only appears once the video is already full bleed */
+#scene2{
+  top:calc(var(--nav-h) + var(--pad));
+  left:var(--pad);
+  right:var(--pad);
+  bottom:var(--pad);
+}
+.scene > *{pointer-events:auto}
+
+/* corner micro copy */
+.micro-row{display:flex;justify-content:space-between;gap:28px;align-items:flex-start}
+.micro{
+  font-size:clamp(12px,.95vw,14px);
+  line-height:1.48;
+  font-weight:400;
+  color:rgba(255,255,255,.90);
+  max-width:26ch;
+}
+.micro p{margin:0}
+.micro p + p{margin-top:14px}
+.micro.right{max-width:34ch}
+
+/* headline block */
+.h-line1{
+  font-size:clamp(2.4rem,5.2vw,4.75rem);
+  font-weight:300;
+  letter-spacing:-.05em;
+  line-height:1.02;
+  color:#fff;
+  margin:0;
+}
+.h-line2{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(2.5rem,5.5vw,5rem);
+  line-height:1.04;
+  letter-spacing:-.028em;
+  color:#fff;
+  margin:.02em 0 0;
+}
+
+/* one row across the bottom of the hero: headline left, buttons right */
+.hero-foot{
+  margin-top:auto;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:clamp(24px,4vw,64px);
+}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  font-family:var(--sans);
+  font-size:14px;font-weight:400;letter-spacing:-.005em;
+  padding:11px 21px;
+  border-radius:var(--r-btn);
+  cursor:pointer;white-space:nowrap;
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.btn-solid{background:#fff;color:var(--ink);border:1px solid #fff}
+.btn-solid:hover{transform:translateY(-1px);background:#F1F2F6}
+.btn-ghost{
+  background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{transform:translateY(-1px);background:rgba(255,255,255,.20)}
+
+/* ---------- scene 2 ---------- */
+.info{display:flex;gap:13px;align-items:flex-start;max-width:36ch}
+.info-badge{
+  flex:none;width:22px;height:22px;border-radius:5px;background:#fff;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:14px;line-height:1;color:var(--ink);
+  margin-top:2px;
+}
+
+.cards{
+  margin-top:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:clamp(12px,1.4vw,18px);
+}
+.card{
+  position:relative;
+  border-radius:var(--r-card);
+  border:1px solid rgba(255,255,255,.14);
+  /* low-opacity black glass, per the reference */
+  background:rgba(0,0,0,.20);
+  backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  padding:clamp(18px,1.7vw,24px);
+  min-height:clamp(172px,20vh,208px);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transition:background .3s ease,transform .3s ease,border-color .3s ease;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 55%);
+}
+.card:hover{background:rgba(0,0,0,.30);border-color:rgba(255,255,255,.24);transform:translateY(-4px)}
+.card-num{
+  position:absolute;top:clamp(16px,1.5vw,22px);right:clamp(16px,1.5vw,22px);
+  font-size:13.5px;color:rgba(255,255,255,.62);letter-spacing:.02em;
+}
+.card-ico{width:27px;height:27px;color:#fff;opacity:.95}
+.card-ico svg{width:100%;height:100%;display:block}
+.card-rule{
+  height:1px;background:rgba(255,255,255,.24);
+  margin:clamp(16px,1.6vw,22px) 0 clamp(12px,1.2vw,17px);width:45%;
+}
+.card-title{
+  font-size:clamp(16px,1.35vw,21px);font-weight:400;letter-spacing:-.018em;
+  color:#fff;margin:0;
+}
+.card-body{
+  margin:clamp(10px,1vw,15px) 0 0;
+  font-size:clamp(12px,.9vw,13.5px);
+  line-height:1.48;
+  color:rgba(255,255,255,.80);
+}
+
+/* ---------- page-load intro ----------
+   The hero card opens from a vertical line at the centre, then the copy
+   staggers in. Every animation uses fill-mode `backwards`, so an element
+   holds its from-state during its delay and afterwards returns to its own
+   normal styles - nothing is left with a lingering transform or clip-path
+   that could interfere with the scroll-driven layout. */
+@keyframes stageOpen{
+  from{ clip-path:inset(0 50% 0 50% round var(--radius) var(--radius) 0 0) }
+  to  { clip-path:inset(0 0   0 0   round var(--radius) var(--radius) 0 0) }
+}
+@keyframes rvUp{
+  from{ opacity:0; transform:translate3d(0,20px,0) }
+  to  { opacity:1; transform:none }
+}
+/* left-to-right wipe for the headline lines. The vertical slack keeps the
+   italic's ascenders and descenders from being clipped mid-animation. */
+@keyframes rvWipe{
+  from{ opacity:0; clip-path:inset(-30% 100% -30% -4%); transform:translate3d(0,14px,0) }
+  to  { opacity:1; clip-path:inset(-30% -30% -30% -4%); transform:none }
+}
+
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+/* Held state: the card is a vertical line at the centre and the copy is
+   hidden, while we wait for the first video frame to decode. Without this the
+   card would open onto an empty placeholder. */
+.intro .stage{ clip-path:inset(0 50% 0 50% round var(--radius) var(--radius) 0 0) }
+.intro #bgv{ opacity:0 }
+.intro .rv,
+.intro .rv-wipe{ opacity:0 }
+
+/* Released: run the animations, then fall back to each element's own styles. */
+.intro-go .stage{
+  clip-path:none;
+  animation:stageOpen 840ms cubic-bezier(.66,0,.24,1) backwards;
+}
+.intro-go #bgv{
+  opacity:1;
+  animation:fadeIn 680ms ease 60ms backwards;
+}
+.intro-go .rv{
+  opacity:1;
+  animation:rvUp 720ms cubic-bezier(.22,.7,.2,1) backwards;
+  animation-delay:var(--d,0ms);
+}
+.intro-go .rv-wipe{
+  opacity:1;
+  animation:rvWipe 820ms cubic-bezier(.22,.7,.2,1) backwards;
+  animation-delay:var(--d,0ms);
+}
+
+/* ---------- scroll track ---------- */
+.track{position:relative;z-index:1;height:340vh;pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  :root{--nav-h:64px;--card-gap:12px;--card-r:14px;--pad:18px}
+  .micro-row{flex-direction:column;gap:14px}
+  .micro,.micro.right{max-width:46ch}
+  /* not enough width for headline + buttons side by side - stack them,
+     still pinned to the bottom of the hero */
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:18px}
+  .cards{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(210px,72vw);
+    gap:10px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    /* keep margin-top:auto so the row stays pinned to the bottom of the
+       viewport exactly as it does on desktop - a `margin:0 x` shorthand here
+       would reset it and float the cards up under the copy */
+    margin:auto calc(var(--pad) * -1) 0;
+    padding:0 var(--pad) 4px;
+  }
+  .cards::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start;min-height:168px}
+}
+@media (max-width:560px){
+  /* keep each headline line on a single row at phone widths */
+  .h-line1{font-size:clamp(1.7rem,8.4vw,2.5rem)}
+  .h-line2{font-size:clamp(1.78rem,8.8vw,2.6rem)}
+  .micro{font-size:12.5px}
+  .micro.hide-sm{display:none}
+  .card-rule{width:60%}
+  .btn,.pill{font-size:13px;padding:10px 17px}
+  .menu span:last-child{display:none}
+  .menu-grid i{width:9px;height:9px}
+}
+/* ---- short viewports (landscape phones, small laptops) ----
+   The card row is pinned to the bottom with margin-top:auto, so the only way
+   it can be pushed off screen is the copy above it growing taller than the
+   scene. These steps shrink that copy instead of letting the row move. */
+@media (max-height:660px){
+  .cards{gap:8px}
+  .card{min-height:clamp(132px,23vh,168px);padding:14px}
+  .card-rule{margin:11px 0 9px}
+  .card-body{font-size:11.5px;line-height:1.42}
+  .card-ico{width:22px;height:22px}
+  .micro p + p{margin-top:9px}
+}
+@media (max-height:520px){
+  :root{--nav-h:52px;--pad:14px}
+  .h-line1{font-size:clamp(1.35rem,5vh,2rem)}
+  .h-line2{font-size:clamp(1.4rem,5.2vh,2.1rem)}
+  .micro{font-size:11.5px;line-height:1.4}
+  /* secondary copy yields first so the cards stay on screen */
+  #scene2 .info{display:none}
+  .micro.hide-sm{display:none}
+  .card{min-height:112px;padding:12px}
+  .card-ico{width:18px;height:18px}
+  .card-rule{margin:8px 0 7px}
+  .card-num{top:11px;right:12px;font-size:11.5px}
+  .card-body{margin-top:6px}
+}
+
+/* ===== VOLTE additions (everything above this line is the MotionSites KnowSugar page, untouched) =====
+   VOICE: a confident small studio - few words, lots of air, the work does the talking.
+   IDEA: the sugar turn - a glowing crystal cube shatters and rebuilds as a person (volte = a full turn).
+   PICTURE: the KnowSugar film, scrubbed by scroll, then concept work only (invented global brands, never a real client or country).
+   COLOUR and TYPE: white + the gold to orange (#F3C56B -> #E8873C); Inter + Playfair Display italic (their pairing).
+   LAYOUT: designed at 375px first - their fixed hero over a 340vh track, then a white sheet slides up over the film. */
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+a.btn,a.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.nav-right{position:relative}
+.nav .sheet{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;padding:8px;border-radius:12px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(40,40,70,.45);display:none;flex-direction:column}
+.nav .sheet.open{display:flex}
+.nav .sheet a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:16px;color:#1A1A1E}
+.nav .sheet a:hover{background:#F1F2F6}
+/* over the white sheet the nav goes back to ink and gets a light frost so the copy can pass under it */
+.nav.on-page{--nav-ink:#1A1A1E;--nav-accent:#E8873C;--nav-icon:#1A1A1E;--pill-bg:#1A1A1E;--pill-ink:#FFFFFF;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:900px){.btn,.pill{min-height:44px}.menu{min-height:44px}}
+:focus-visible{outline:3px solid #E8873C;outline-offset:3px}
+
+.page{--soft:#6A6D7C;--line:#ECECF1;--grad:linear-gradient(120deg,#F3C56B,#E8873C);--acc-ink:#A9520F;
+  position:relative;z-index:30;background:#FFFFFF;color:var(--ink);
+  font-size:16px;line-height:1.55;overflow-x:clip}
+.page::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 3px);height:190px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 30%,rgba(255,255,255,.72) 60%,rgba(255,255,255,.95) 85%,#fff 97%)}
+.page *{min-width:0}
+.page a{color:inherit}
+.page em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,9vw,104px) 0}
+.band h2{font-weight:300;font-size:clamp(34px,6.4vw,60px);line-height:1.04;letter-spacing:-.045em;margin:0 0 12px;text-wrap:balance}
+.band .lede{color:var(--soft);margin:0 0 34px;max-width:52ch;font-size:16px}
+.vbs{display:flex;flex-wrap:wrap;gap:10px}
+.vb{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-btn);font-weight:500;text-decoration:none;border:1px solid var(--ink);font-size:15px;background:none;color:var(--ink);cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .25s ease}
+.vb:hover{transform:translateY(-1px)}
+.vb.solid{background:var(--grad);border-color:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:zoom-in;border-radius:var(--card-r);overflow:visible;margin-bottom:16px;text-align:left}
+.shot .peek{position:absolute;left:14px;top:14px;font-size:13px;font-weight:500;padding:7px 12px;border-radius:var(--r-btn);background:rgba(255,255,255,.88);color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .3s}
+.shot:hover .peek{transform:translateY(-2px)}
+.shot>img:first-child{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:var(--card-r);background:var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.shot:hover>img:first-child{transform:scale(1.015)}}
+.shot .ph{position:absolute;right:4%;bottom:-8%;width:24%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:14px;border:4px solid var(--ink);background:var(--ink);box-shadow:0 18px 36px -12px rgba(30,32,50,.45)}
+.meta{display:flex;align-items:center;gap:10px;margin-top:22px}
+.meta h3{margin:0;font-size:21px;font-weight:400;letter-spacing:-.018em}
+.tag{font-size:13px;padding:3px 10px;border-radius:6px;border:1px solid var(--line);color:var(--soft)}
+.num{font-size:13px;font-weight:500;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.sub{margin:4px 0 8px;color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:0}}
+.step{padding:22px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.step{border-bottom:0;border-top:2px solid;border-image:var(--grad) 1}}
+.step b{display:block;font-size:20px;font-weight:400;margin-bottom:6px;letter-spacing:-.018em}
+.step p{margin:0;color:var(--soft)}
+.contact{border-radius:var(--card-r);padding:clamp(28px,6vw,64px);background:radial-gradient(75% 70% at 78% 55%,#FFDCAE 0%,#FFEFD9 40%,rgba(255,255,255,0) 100%);border:1px solid var(--line)}
+.mail{display:flex;align-items:center;min-height:48px;font-size:clamp(24px,6.4vw,46px);font-weight:300;letter-spacing:-.04em;text-decoration:none;margin:4px 0 22px;overflow-wrap:anywhere}
+.mail:hover{color:var(--acc-ink)}
+.foot{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.foot .fm{display:flex;align-items:center;gap:10px}
+dialog.look{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#fff;color:var(--ink);overscroll-behavior:contain;--soft:#6A6D7C;--line:#ECECF1;--grad:linear-gradient(120deg,#F3C56B,#E8873C);--acc-ink:#A9520F}
+dialog.look::backdrop{background:rgba(26,26,30,.45)}
+dialog.look[open]{animation:lk .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes lk{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lk{height:100%;display:flex;flex-direction:column}
+.lk-top{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);background:#fff;flex:none}
+.lk-top b{font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lk-live{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink);display:none}
+.lk-sp{flex:1}
+.lk-top .vb{min-height:44px;padding:0 16px}
+.lk-ic{flex:none;width:44px;height:44px;border-radius:var(--r-btn);border:1px solid var(--line);background:#fff;color:inherit;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+.lk-seg,.lk-pn{display:none}
+.lk-stage{flex:1;min-height:0;position:relative;background:#F3F4F7}
+.lk-fr{position:absolute;inset:0;overflow:hidden;background:#fff;box-sizing:content-box}
+.lk-fr iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.lk-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:15px;pointer-events:none;transition:opacity .4s}
+.lk-wait.gone{opacity:0}
+.lk-note{display:none}
+@media(min-width:900px){
+ .lk-top{padding:12px 20px;gap:12px}.lk-top b{font-size:18px}.lk-live{display:inline}
+ .lk-seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-btn);padding:3px;background:#fff}
+ .lk-seg button{min-height:38px;padding:0 16px;border:0;border-radius:6px;background:none;font:500 14px/1 inherit;font-family:inherit;color:var(--soft);cursor:pointer}
+ .lk-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+ .lk-pn{display:inline-flex;gap:6px}
+ .lk-fr{inset:auto;left:50%;top:50%;transform-origin:0 0;border-radius:14px;box-shadow:0 30px 60px -24px rgba(30,32,50,.45)}
+ .lk-fr.ph{border-radius:44px;border:12px solid var(--ink)}
+ .lk-note{display:block;position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:var(--soft)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog.look[open]{animation:none}.shot>img:first-child{transition:none}}
+
+</style>
+</head>
+<body>
+
+<!-- ===== hero media card / full-bleed background ===== -->
+<div class="stage" id="stage">
+  <video id="bgv" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture
+         src="ks/film.mp4" aria-hidden="true"></video>
+  <div class="scrim top"></div>
+  <div class="scrim bottom"></div>
+</div>
+
+<!-- ===== nav ===== -->
+<header class="nav rv" id="nav" style="--d:140ms">
+  <a class="logo" href="#" aria-label="Volte, home">Vol<span>te</span></a>
+  <nav class="nav-right">
+    <a class="pill" href="#contact">Start a project</a>
+    <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+      <span class="menu-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Menu</span>
+    </button>
+    <div class="sheet" id="sheet"><a href="#work">Work</a><a href="#how">How we work</a><a href="#contact">Start a project</a></div>
+  </nav>
+</header>
+
+<!-- ===== scenes ===== -->
+<div class="scenes">
+
+  <section class="scene" id="scene1" aria-label="Volte">
+    <div class="micro-row">
+      <div class="micro rv" style="--d:700ms">
+        <p>A motion and 3D web studio.</p>
+        <p>Phone first, made to be felt.</p>
+      </div>
+      <div class="micro right hide-sm rv" style="--d:780ms">
+        <p>We design the first second, the moment people stop scrolling, and build the whole site around it.</p>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="headline">
+        <h1 class="h-line1 rv-wipe" style="--d:870ms">One idea.</h1>
+        <p class="h-line2 rv-wipe" style="--d:1000ms">Built to move.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-solid rv" style="--d:1280ms" href="mailto:hello@volte.studio?subject=New%20project">Start a project</a>
+        <a class="btn btn-ghost rv" style="--d:1360ms" href="#work">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene2" aria-label="What we do">
+    <div class="micro-row">
+      <div class="headline">
+        <h2 class="h-line1" data-s2>Websites that</h2>
+        <p class="h-line2" data-s2>turn heads.</p>
+      </div>
+      <div class="info" data-s2>
+        <span class="info-badge" aria-hidden="true">i</span>
+        <p class="micro" style="margin:0">The opening scene is the clearest sign of a site worth staying on. We design that one moment first, then build everything around it.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-s2>
+        <span class="card-num">01</span>
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.4 16.6c3.6-9.6 6 4.8 9.6-4.8s4.8 0 7.6-5"/><path d="M3.4 20.2h17.2"/>
+          </svg>
+        </span>
+        <div class="card-rule"></div>
+        <h3 class="card-title">Motion</h3>
+        <p class="card-body">One scene people remember, playing the moment they arrive.</p>
+      </article>
+
+      <article class="card" data-s2>
+        <span class="card-num">02</span>
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 19.8 7.2v9.6L12 21l-7.8-4.2V7.200z"/><path d="M4.200 7.200 12 11.4l7.8-4.2M12 11.4V21"/>
+          </svg>
+        </span>
+        <div class="card-rule"></div>
+        <h3 class="card-title">3D</h3>
+        <p class="card-body">Rendered and live 3D that makes the product feel real.</p>
+      </article>
+
+      <article class="card" data-s2>
+        <span class="card-num">03</span>
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12.9 6.9 9.4 12.4h2.7l-.9 4.7 3.5-5.5h-2.7l.9-4.7Z"/>
+          </svg>
+        </span>
+        <div class="card-rule"></div>
+        <h3 class="card-title">Speed</h3>
+        <p class="card-body">Phone-first builds that open fast on any network.</p>
+      </article>
+
+      <article class="card" data-s2>
+        <span class="card-num">04</span>
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.2l7 2.7v5.5c0 4.3-2.9 7.6-7 9.4-4.1-1.8-7-5.1-7-9.4V5.9l7-2.7Z"/>
+            <path d="M8.9 12.1l2.2 2.2 4-4.3"/>
+          </svg>
+        </span>
+        <div class="card-rule"></div>
+        <h3 class="card-title">Care</h3>
+        <p class="card-body">Hosting, search and updates. We stay on after launch.</p>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+<div class="track" id="track"></div>
+
+<main class="page" id="page">
+<section class="band" id="work"><div class="wrap">
+ <h2>Selected <em>concepts.</em></h2>
+ <p class="lede">Studio concepts for brands in six fields. Each one starts from a single idea, the first second, and is built phone-first. Tap any of them for a closer look.</p>
+ <div class="grid">
+<article class="wk">
+ <button class="shot" type="button" data-i="0" aria-label="Open the live a 5g network concept"><img src="img/c1-d.jpg" alt="Concept website for a 5g network, on desktop" width="960" height="600" decoding="async"><img class="ph" src="img/c1-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">01</span><h3>A 5G network</h3><span class="tag">Telecom</span></div>
+ <p class="sub">A field of light that gathers as you scroll. The speed is shown before it is claimed.</p>
+</article>
+<article class="wk">
+ <button class="shot" type="button" data-i="1" aria-label="Open the live a family pharmacy concept"><img src="img/c2-d.jpg" alt="Concept website for a family pharmacy, on desktop" width="960" height="600" decoding="async"><img class="ph" src="img/c2-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">02</span><h3>A family pharmacy</h3><span class="tag">Health</span></div>
+ <p class="sub">A living capsule floats on the page. One tap sends a prescription.</p>
+</article>
+<article class="wk">
+ <button class="shot" type="button" data-i="2" aria-label="Open the live an island resort concept"><img src="img/c3-d.jpg" alt="Concept website for an island resort, on desktop" width="960" height="600" loading="lazy" decoding="async"><img class="ph" src="img/c3-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">03</span><h3>An island resort</h3><span class="tag">Hospitality</span></div>
+ <p class="sub">The pool is the hero. Touch the water and it ripples under your finger.</p>
+</article>
+<article class="wk">
+ <button class="shot" type="button" data-i="3" aria-label="Open the live a telecom brand concept"><img src="img/c4-d.jpg" alt="Concept website for a telecom brand, on desktop" width="960" height="600" loading="lazy" decoding="async"><img class="ph" src="img/c4-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">04</span><h3>A telecom brand</h3><span class="tag">Telecom</span></div>
+ <p class="sub">The speed you can feel: a signal rises in 3D and races across the map.</p>
+</article>
+<article class="wk">
+ <button class="shot" type="button" data-i="4" aria-label="Open the live a padel club concept"><img src="img/c5-d.jpg" alt="Concept website for a padel club, on desktop" width="960" height="600" loading="lazy" decoding="async"><img class="ph" src="img/c5-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">05</span><h3>A padel club</h3><span class="tag">Sport</span></div>
+ <p class="sub">Fly over the courts in 3D, then book one in two taps.</p>
+</article>
+<article class="wk">
+ <button class="shot" type="button" data-i="5" aria-label="Open the live a city hospital concept"><img src="img/c6-d.jpg" alt="Concept website for a city hospital, on desktop" width="960" height="600" loading="lazy" decoding="async"><img class="ph" src="img/c6-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"><span class="peek">Live site · tap to try</span></button>
+ <div class="meta"><span class="num">06</span><h3>A city hospital</h3><span class="tag">Health</span></div>
+ <p class="sub">Calm and warm at 3 a.m. A heartbeat line leads straight to the emergency call.</p>
+</article>
+ </div>
+</div></section>
+<section class="band" id="how"><div class="wrap">
+ <h2>How we <em>work.</em></h2>
+ <p class="lede">A small senior team, a short road, no handoffs.</p>
+ <div class="steps">
+  <div class="step"><b>The first second</b><p>We study your brand and design the one moment people remember: the opening scene of your site.</p></div>
+  <div class="step"><b>Built in days</b><p>Motion, 3D and real speed, made phone-first and then opened up for desktop. You see it live from day one.</p></div>
+  <div class="step"><b>Launch and care</b><p>Domain, hosting, search, bookings or orders, and updates after launch. We stay on after day one.</p></div>
+ </div>
+</div></section>
+<section class="band" id="contact"><div class="wrap"><div class="contact">
+ <h2>Have a brand worth <em>a second look?</em></h2>
+ <p class="lede">Tell us who you are and what you sell. We reply within a day with an idea for your first second.</p>
+ <a class="mail" href="mailto:hello@volte.studio">hello@volte.studio</a>
+ <div class="vbs"><a class="vb solid" href="mailto:hello@volte.studio?subject=New%20project">Email us</a><button class="vb" id="copy" type="button">Copy the address</button></div>
+</div></div></section>
+<footer class="foot"><span class="fm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="28" height="28" aria-hidden="true"><defs><radialGradient id="vmh"><stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/><stop offset=".45" stop-color="#F3C56B" stop-opacity=".55"/><stop offset="1" stop-color="#F3C56B" stop-opacity="0"/></radialGradient><linearGradient id="vmd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3C56B"/><stop offset="1" stop-color="#E8873C"/></linearGradient></defs><g stroke-linejoin="round" stroke-width="5"><path d="M60,14 L100,37 L60,60 L20,37 Z" fill="#FFFFFF" stroke="#FFFFFF"/><path d="M20,37 L60,60 L60,106 L20,83 Z" fill="#F1EBE3" stroke="#F1EBE3"/><path d="M60,60 L100,37 L100,83 L60,106 Z" fill="#E3DACE" stroke="#E3DACE"/></g><path d="M60,11.5 L102.5,36 L102.5,84.5 L60,108.5 L17.5,84.5 L17.5,36 Z" fill="none" stroke="#D9CFC2" stroke-width="1.6" stroke-linejoin="round"/><circle cx="60" cy="62" r="30" fill="url(#vmh)"/><circle cx="60" cy="62" r="10" fill="url(#vmd)"/></svg>© 2026 Volte</span><span>Motion and 3D websites</span></footer>
+</main>
+<dialog class="look" id="look" aria-label="Live concept"><div class="lk"><div class="lk-top"><span class="num" id="lkn"></span><b id="lkt"></b><span class="lk-live">Live site</span><span class="lk-sp"></span>
+<span class="lk-seg" role="group" aria-label="View"><button type="button" id="vph" aria-pressed="false">Phone</button><button type="button" id="vds" aria-pressed="true">Desktop</button></span>
+<span class="lk-pn"><button class="lk-ic" type="button" id="lkb" aria-label="Previous concept">&lsaquo;</button><button class="lk-ic" type="button" id="lkf" aria-label="Next concept">&rsaquo;</button></span>
+<a class="vb solid" id="lko" href="#" target="_blank" rel="noopener">Open full site</a><button class="lk-ic" type="button" id="lkx" aria-label="Close">&times;</button></div>
+<div class="lk-stage" id="lks"><div class="lk-wait" id="lkw">Loading the live site</div><div class="lk-fr" id="lkfr"><iframe id="lki" title="Live concept" allow="autoplay; fullscreen; accelerometer; gyroscope" referrerpolicy="no-referrer"></iframe></div><p class="lk-note" id="lkl"></p></div></div></dialog>
+<script>{const C=[{"s": "c1", "t": "A 5G network", "g": "Telecom", "l": "A field of light that gathers as you scroll. The speed is shown before it is claimed.", "u": "https://mhamadsalman.github.io/volte-work/orbit/"}, {"s": "c2", "t": "A family pharmacy", "g": "Health", "l": "A living capsule floats on the page. One tap sends a prescription.", "u": "https://mhamadsalman.github.io/volte-work/verde/"}, {"s": "c3", "t": "An island resort", "g": "Hospitality", "l": "The pool is the hero. Touch the water and it ripples under your finger.", "u": "https://mhamadsalman.github.io/volte-work/azure/"}, {"s": "c4", "t": "A telecom brand", "g": "Telecom", "l": "The speed you can feel: a signal rises in 3D and races across the map.", "u": "https://mhamadsalman.github.io/volte-work/lumen/"}, {"s": "c5", "t": "A padel club", "g": "Sport", "l": "Fly over the courts in 3D, then book one in two taps.", "u": "https://mhamadsalman.github.io/volte-work/nine/"}, {"s": "c6", "t": "A city hospital", "g": "Health", "l": "Calm and warm at 3 a.m. A heartbeat line leads straight to the emergency call.", "u": "https://mhamadsalman.github.io/volte-work/meridian/"}],D=document.getElementById('look'),$=i=>document.getElementById(i),F=$('lki'),R=$('lkfr'),T=$('lks');let k=0,mode='d';
+const wide=()=>matchMedia('(min-width:900px)').matches;
+function fit(){if(!wide()){R.style.cssText='';R.classList.remove('ph');return}
+ const ph=mode==='p',w=ph?390:1440,h=ph?844:900,pad=ph?24:0,aw=T.clientWidth-48,ah=T.clientHeight-56,sc=Math.min(1,aw/(w+pad),ah/(h+pad));
+ R.classList.toggle('ph',ph);R.style.width=w+'px';R.style.height=h+'px';R.style.transform='translate('+(-(w+pad)*sc/2)+'px,'+(-(h+pad)*sc/2)+'px) scale('+sc+')'}
+function show(i){k=(i+C.length)%C.length;const c=C[k];$('lkn').textContent=String(k+1).padStart(2,'0');$('lkt').textContent=c.t;$('lkl').textContent=c.l;
+ $('lko').href=c.u;F.title='Live concept: '+c.t.toLowerCase();$('lkw').classList.remove('gone');F.src=c.u;fit()}
+F.addEventListener('load',()=>$('lkw').classList.add('gone'));
+function view(m){mode=m;$('vph').setAttribute('aria-pressed',m==='p');$('vds').setAttribute('aria-pressed',m==='d');fit()}
+$('vph').onclick=()=>view('p');$('vds').onclick=()=>view('d');
+document.querySelectorAll('.shot[data-i]').forEach(b=>b.addEventListener('click',()=>{D.showModal();document.documentElement.style.overflow='hidden';show(+b.dataset.i)}));
+$('lkx').onclick=()=>D.close();$('lkf').onclick=()=>show(k+1);$('lkb').onclick=()=>show(k-1);
+D.addEventListener('close',()=>{F.src='about:blank';document.documentElement.style.overflow=''});
+addEventListener('resize',()=>{if(D.open)fit()});}
+{const b=document.getElementById('copy');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@volte.studio');b.textContent='Copied'}catch(e){b.textContent='hello@volte.studio'}setTimeout(()=>b.textContent='Copy the address',2200)})}
+/* nav: their ink inversion over the film; over our white sheet it returns to ink. Menu = a small in-page sheet. */
+{const nav=document.getElementById('nav'),pg=document.getElementById('page'),menu=document.getElementById('menu'),sheet=document.getElementById('sheet');
+const onp=()=>nav.classList.toggle('on-page',pg.getBoundingClientRect().top<=nav.offsetHeight*.6);
+addEventListener('scroll',onp,{passive:true});addEventListener('resize',onp);onp();
+menu.addEventListener('click',()=>{const o=sheet.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+sheet.addEventListener('click',()=>{sheet.classList.remove('open');menu.setAttribute('aria-expanded','false')});
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open')});}
+/* law 45, the site tells you what to do: the page glides a little by itself (the film moves), and on a phone the card row shows it can be dragged */
+addEventListener('DOMContentLoaded',()=>{if(!window.Afford)return;
+ Afford.peek({after:2600,vh:.16,repeat:5200,until:'firstScroll'});
+ const row=document.querySelector('#scene2 .cards'),s2=document.getElementById('scene2');
+ if(row&&matchMedia('(max-width:900px)').matches)Afford.demo(row,{id:'cards',hint:'drag',label:'Swipe',from:[.78,.5],to:[.28,.5],loops:2,
+  play:p=>{row.scrollLeft=p*150},when:()=>s2.style.visibility!=='hidden'&&row.lastElementChild.style.opacity===''});});</script>
+
+<script>
+(function () {
+  var v      = document.getElementById("bgv");
+  var nav    = document.getElementById("nav");
+  var scene1 = document.getElementById("scene1");
+  var scene2 = document.getElementById("scene2");
+  var TRACK  = document.getElementById("track");
+
+  /* section 2 reveals one item at a time as it scrolls in */
+  var s2Items  = [].slice.call(scene2.querySelectorAll("[data-s2]"));
+  var s2Applied = [];
+  var S2_STEP  = 0.07;                                   /* offset per item */
+  var S2_SPAN  = 1 - S2_STEP * Math.max(s2Items.length - 1, 0);
+  var root   = document.documentElement;
+  var rootS  = root.style;
+
+  var duration    = 8;
+  var metaReady   = false;
+  var smoothTime  = 0;
+  var lastApplied = -1;
+  var lastFrame   = performance.now();
+  var seeking     = false;
+  var smoothExp   = 0;                 /* damped card-expansion value */
+  var lastP       = -1;
+  var idle        = 0;                 /* frames with nothing left to settle */
+  var FPS         = 24;                /* frame grid of the background clip   */
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- geometry read from CSS so the breakpoints stay the source of truth ---- */
+  var CARD_GAP = 24, CARD_R = 16, NAV_H = 88;
+  function readGeom() {
+    var cs = getComputedStyle(root);
+    CARD_GAP = parseFloat(cs.getPropertyValue("--card-gap")) || 24;
+    CARD_R   = parseFloat(cs.getPropertyValue("--card-r"))   || 16;
+    NAV_H    = nav.offsetHeight || parseFloat(cs.getPropertyValue("--nav-h")) || 88;
+  }
+  readGeom();
+  window.addEventListener("resize", readGeom);
+
+  /* ---- colour interpolation for the inverting navbar ---- */
+  function mix(a, b, t) {
+    var r = Math.round(a[0] + (b[0] - a[0]) * t);
+    var g = Math.round(a[1] + (b[1] - a[1]) * t);
+    var l = Math.round(a[2] + (b[2] - a[2]) * t);
+    var o = a[3] + (b[3] - a[3]) * t;
+    return "rgba(" + r + "," + g + "," + l + "," + o.toFixed(3) + ")";
+  }
+  var NAV_INK   = [[26,26,30,1],      [255,255,255,1]];
+  var NAV_ACC   = [[139,144,168,1],   [255,255,255,.70]];
+  var NAV_ICON  = [[124,129,155,1],   [255,255,255,1]];
+  var PILL_BG   = [[124,129,155,1],   [255,255,255,1]];
+  var PILL_INK  = [[255,255,255,1],   [26,26,30,1]];
+
+  /* ---- park the video on frame 0 and learn its real duration ---- */
+  function onMeta() {
+    if (v.duration && isFinite(v.duration) && v.duration > 0) duration = v.duration;
+    metaReady = true;
+    try { v.pause(); v.currentTime = 0.001; } catch (e) {}
+  }
+  v.addEventListener("loadedmetadata", onMeta);
+  v.addEventListener("durationchange", onMeta);
+  if (v.readyState >= 1) onMeta();
+
+  /* Safari/iOS will not decode frames until the element has been activated once. */
+  var unlocked = false;
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    var p = v.play();
+    if (p && p.then) p.then(function () { v.pause(); }).catch(function () {});
+    else { try { v.pause(); } catch (e) {} }
+  }
+  ["touchstart", "pointerdown", "wheel", "keydown", "click"].forEach(function (evt) {
+    window.addEventListener(evt, unlock, { once: true, passive: true });
+  });
+  v.addEventListener("canplay", unlock, { once: true });
+
+  v.addEventListener("seeking", function () { seeking = true; });
+  v.addEventListener("seeked",  function () { seeking = false; });
+
+  /* ---- scroll progress 0 -> 1 ---- */
+  function progress() {
+    var max = TRACK.offsetHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    var p = window.scrollY / max;
+    return p < 0 ? 0 : (p > 1 ? 1 : p);
+  }
+
+  function clamp01(n) { return n < 0 ? 0 : (n > 1 ? 1 : n); }
+  /* smootherstep - no start/stop kick at the ends */
+  function ease(t) { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); }
+  function range(p, a, b) { return ease((p - a) / (b - a)); }
+
+  /* ---- one rAF loop: scrub the video, expand the card, drive the scenes ---- */
+  function frame(now) {
+    var dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    var k = reduce ? 1 : (1 - Math.exp(-dt * 7.5));
+
+    var p = progress();
+
+    /* linear scroll -> time so the scrub tracks the finger 1:1, then a damped
+       follow so flicks feel liquid instead of snapping (frame-rate independent) */
+    var targetTime = p * Math.max(duration - 0.06, 0.06);
+    var expTarget  = range(p, 0.10, 0.38);
+
+    /* once the scroll has stopped and both springs have converged there is
+       nothing to repaint - go quiet instead of churning style every frame */
+    var busy = p !== lastP ||
+               Math.abs(targetTime - smoothTime) > 0.003 ||
+               Math.abs(expTarget - smoothExp)   > 0.0015;
+    lastP = p;
+    idle = busy ? 0 : idle + 1;
+    if (idle > 3) { requestAnimationFrame(frame); return; }
+
+    smoothTime += (targetTime - smoothTime) * k;
+
+    /* The source is encoded all-intra, so any seek decodes exactly one frame.
+       Snap to the frame grid and only seek when the target frame actually
+       changes - sub-frame seeks would decode the same picture again. */
+    if (metaReady && !seeking) {
+      var q = Math.round(smoothTime * FPS) / FPS;
+      if (q !== lastApplied) {
+        try {
+          v.currentTime = q;
+          lastApplied = q;
+        } catch (e) {}
+      }
+    }
+
+    /* card -> full bleed, riding the same damping as the scrub */
+    smoothExp += (expTarget - smoothExp) * k;
+    var e  = smoothExp;
+    var ie = 1 - e;
+
+    rootS.setProperty("--inset-x", (CARD_GAP * ie).toFixed(2) + "px");
+    rootS.setProperty("--inset-t", ((NAV_H + CARD_GAP * 0.34) * ie).toFixed(2) + "px");
+    rootS.setProperty("--radius",  (CARD_R * ie).toFixed(2) + "px");
+
+    /* navbar has no fill of its own — only its ink inverts, from dark over the
+       white page margin to white once the video is behind it */
+    rootS.setProperty("--nav-ink",    mix(NAV_INK[0],  NAV_INK[1],  e));
+    rootS.setProperty("--nav-accent", mix(NAV_ACC[0],  NAV_ACC[1],  e));
+    rootS.setProperty("--nav-icon",   mix(NAV_ICON[0], NAV_ICON[1], e));
+    rootS.setProperty("--pill-bg",    mix(PILL_BG[0],  PILL_BG[1],  e));
+    rootS.setProperty("--pill-ink",   mix(PILL_INK[0], PILL_INK[1], e));
+
+    /* scene 1 holds on the intact cube, then lifts away as it shatters */
+    var out1 = range(p, 0.20, 0.45);
+    var rest1 = out1 <= 0.002;
+    scene1.style.opacity    = String(1 - out1);
+    scene1.style.transform  = rest1 ? "none" : "translate3d(0," + (-52 * out1).toFixed(2) + "px,0)";
+    scene1.style.filter     = rest1 ? "none" : "blur(" + (out1 * 7).toFixed(2) + "px)";
+    scene1.style.visibility = out1 >= 0.999 ? "hidden" : "visible";
+
+    /* Scene 2 staggers in, item by item, as the crystals reassemble into the
+       figure. The container itself is never faded or blurred - each child
+       animates instead, so the container never becomes a backdrop root and
+       the cards keep the video behind their backdrop-filter.
+       At rest each child's inline styles are cleared back to "" rather than
+       set to 1 / none, so nothing is left overriding its natural state. */
+    var in2 = range(p, 0.62, 0.88);
+    scene2.style.visibility = in2 <= 0.001 ? "hidden" : "visible";
+
+    for (var i = 0; i < s2Items.length; i++) {
+      var t = ease((in2 - i * S2_STEP) / S2_SPAN);
+      if (t >= 0.998) {
+        if (s2Applied[i] !== 1) {
+          s2Items[i].style.opacity = "";
+          s2Items[i].style.transform = "";
+          s2Applied[i] = 1;
+        }
+      } else {
+        s2Items[i].style.opacity = String(t);
+        s2Items[i].style.transform = "translate3d(0," + (30 * (1 - t)).toFixed(2) + "px,0)";
+        s2Applied[i] = t;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /* The container is only ever shown or hidden - its opacity stays 1 so it
+     never becomes a backdrop root. The children carry the reveal. */
+  scene2.style.visibility = "hidden";
+  for (var n = 0; n < s2Items.length; n++) s2Items[n].style.opacity = "0";
+  requestAnimationFrame(frame);
+
+  /* ---- release the page-load intro ----
+     Hold the card shut until the first frame has actually decoded, so it never
+     opens onto an empty placeholder, but never wait longer than the fallback
+     in case the network is slow or the decode never reports. */
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    var released = false;
+    function release() {
+      if (released) return;
+      released = true;
+      /* next frame, so the held state is painted at least once and the
+         animation has something to start from */
+      requestAnimationFrame(function () { root.classList.add("intro-go"); });
+    }
+    if (v.readyState >= 2) release();
+    else v.addEventListener("loadeddata", release, { once: true });
+    v.addEventListener("error", release, { once: true });
+    setTimeout(release, 2200);
+  })();
+})();
+</script>
+</body>
+</html>

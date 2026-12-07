@@ -1,0 +1,14 @@
+{
+  "name": "Meridian Hospital, ",
+  "short_name": "Meridian",
+  "description": "Hospital at Emergency, open 24 hours, 7 days. Call the 24-hour line.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f4",
+  "theme_color": "#fbf8f4",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

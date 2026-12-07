@@ -1,0 +1,153 @@
+/* 46-qpower.css - QPower: THE POWER CUT (prefix qp-). The dark layer and the toast are fixed and only ever change opacity / transform.
+   The stage has no transform, opacity, filter or z-index of its own (and must sit in no ancestor that has): while the power is cut
+   its lamps and its phone are lifted above the dark layer (z 90 > the layer 80 > the header 60). 46-qpower.js checks this on every cut
+   and, if an ancestor ever isolates the stage, keeps the cut inside the stage instead (.qp-local). */
+.qp [data-rv]:not([data-rv="clip"]).rv-in{clip-path:none}   /* base.css clips every revealed element to its box: the button's glow needs air */
+.qp-grid{display:grid;gap:30px}
+.qp-head{margin-bottom:0}
+
+/* ---- the room: Orbitpay's own picture of an evening at home (graded), the lamps of the stage hanging in front of it ---- */
+.qp-stage{--ph-w:236px;--ph-h:372px;--ph-x:14px;--ph-y:232px;--pic-x:56%;--pic-y:28px;position:relative;height:676px;border-radius:var(--r-l);color:#fff}
+.qp-room{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(180deg,#2B1A0E 0%,#3A2414 30%,#0B1A2A 100%);box-shadow:0 0 0 1px rgba(120,60,10,.18),0 44px 70px -36px rgba(90,40,4,.75),0 6px 14px rgba(90,40,4,.12)}
+.qp-pic{position:absolute;left:0;top:var(--pic-y);width:100%;height:calc(100% - var(--pic-y));object-fit:cover;object-position:var(--pic-x) 0;will-change:transform}
+/* the shade of the room: a ceiling above, the evening gathering at the floor (so the phone and the caption stand in front) */
+.qp-floor{position:absolute;inset:0;background:linear-gradient(180deg,#2B1A0E 0,rgba(43,26,14,.82) 26px,rgba(43,26,14,0) 120px,rgba(6,20,34,0) 40%,rgba(6,20,34,.62) 66%,rgba(4,16,28,.94) 100%)}
+.qp-lamps{position:absolute;inset:0;pointer-events:none}
+.qp-lamp{position:absolute;top:0;width:28px;margin-left:-14px;height:var(--cord);transition:opacity .16s linear}
+.qp-lamp-1{left:11%;--cord:62px}
+.qp-lamp-2{left:36%;--cord:26px}
+.qp-lamp-3{left:calc(100% - 38px);--cord:44px}
+.qp-cord{position:absolute;left:50%;top:0;width:1.5px;margin-left:-.75px;height:100%;background:#120A05;border-radius:0 0 2px 2px}
+.qp-bulb{position:absolute;left:0;top:100%;width:28px;height:28px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 42% 36%,#FFFDF0 0%,#FFE9A0 30%,#FFC14A 60%,#FA8D25 100%);box-shadow:0 0 0 2px rgba(255,214,120,.3),0 0 20px 6px rgba(255,180,60,.6),0 0 60px 18px rgba(255,160,50,.28)}
+.qp-bulb::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:9px;margin-left:-6px;border-radius:3px 3px 2px 2px;background:#1B110A}
+.qp-halo{position:absolute;left:50%;top:100%;width:30px;height:30px;margin:-2px 0 0 -15px;border-radius:50%;box-shadow:0 0 60px 40px rgba(255,180,50,.5),0 0 150px 90px rgba(255,150,40,.2);opacity:0}
+.qp-cutting .qp-halo{opacity:1}
+.qp-pool{--p1:11% 76px;--p2:36% 40px;--p3:calc(100% - 38px) 58px;--pr:150px;position:absolute;inset:0;z-index:1;background:radial-gradient(circle var(--pr) at var(--p1),rgba(255,206,110,.36) 0%,rgba(255,170,40,.14) 40%,rgba(255,160,40,0) 70%),radial-gradient(circle var(--pr) at var(--p2),rgba(255,206,110,.3) 0%,rgba(255,170,40,.12) 40%,rgba(255,160,40,0) 70%),radial-gradient(circle var(--pr) at var(--p3),rgba(255,206,110,.36) 0%,rgba(255,170,40,.14) 40%,rgba(255,160,40,0) 70%);animation:qp-breathe 5.5s ease-in-out infinite}
+.qp-cutting .qp-pool{opacity:0;animation:none}
+@keyframes qp-breathe{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ---- the phone ---- */
+.qp-phone{position:absolute;left:var(--ph-x);top:var(--ph-y);width:var(--ph-w);height:var(--ph-h);border-radius:40px;background:#0A141F;box-shadow:inset 0 0 0 2px #25384C,inset 0 0 0 3px #060C13,0 0 0 1px rgba(255,236,205,.18),0 30px 50px -14px rgba(0,6,14,.8),0 6px 14px rgba(0,6,14,.4);transition:opacity .4s ease}
+.qp-glow{position:absolute;inset:14px;border-radius:30px;box-shadow:0 0 80px 34px rgba(250,141,37,.24),0 0 190px 96px rgba(27,117,187,.2);opacity:0;transition:opacity .6s ease;z-index:-1;pointer-events:none}
+.qp-screen{position:absolute;inset:8px;border-radius:32px;overflow:hidden;background:linear-gradient(170deg,#06243C 0%,#031624 70%);color:#fff}
+.qp-screen::before{content:"";position:absolute;left:50%;top:9px;width:64px;height:18px;margin-left:-32px;border-radius:10px;background:#02080E;z-index:2}
+.qp-bar{position:absolute;inset:0 0 auto 0;height:36px;padding:9px 16px 0;display:flex;justify-content:space-between;font:600 .78rem/1.3 var(--f-text);letter-spacing:.02em;color:rgba(255,255,255,.86)}
+.qp-net{display:inline-flex;align-items:flex-end;gap:2px}
+.qp-net i{display:block;width:3px;border-radius:1px;background:currentColor}
+.qp-net i:nth-child(1){height:4px}.qp-net i:nth-child(2){height:6px}.qp-net i:nth-child(3){height:8px}.qp-net i:nth-child(4){height:10px;margin-right:4px}
+.qp-v{position:absolute;inset:36px 0 30px 0;padding:10px 14px 0;transition:opacity .35s ease,transform .5s var(--e-out)}
+.qp-v-lock{display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding-bottom:26px}
+.qp-clock{font:640 4.1rem/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.qp-lockline{font:600 1.0625rem/1.3 var(--f-text);color:rgba(255,255,255,.8);white-space:pre-line}
+.qp-dial{display:flex;align-items:center;justify-content:center;height:62px;margin-bottom:8px;font:640 2.5rem/1 var(--f-display);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--orange)}
+.qp-caret{display:block;width:3px;height:1em;margin-left:4px;border-radius:2px;background:#fff;opacity:0}
+.qp-typing .qp-caret{animation:qp-caret .7s steps(1) infinite}
+@keyframes qp-caret{0%{opacity:1}50%{opacity:0}}
+.qp-log{display:grid;gap:8px}
+.qp-log li{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 10px 0 8px;border-radius:14px;background:rgba(255,255,255,.07);font:600 1.0625rem/1.15 var(--f-text);opacity:0;transform:translate3d(0,10px,0);transition:opacity .3s ease,transform .5s var(--e-out)}
+.qp-log li.qp-in{opacity:1;transform:none}
+.qp-log b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);font:640 .82rem/1 var(--f-display)}
+.qp-log em{margin-left:auto;font:640 1.0625rem/1 var(--f-display);font-style:normal;color:var(--sun)}
+.qp-log .qp-token em{font:600 .9rem/1 var(--f-text);color:rgba(3,22,36,.78)}
+.qp-log .qp-token{background:var(--grad-orange);color:var(--ink)}
+.qp-log .qp-token b{background:var(--ink);color:#fff}
+.qp-log .qp-token svg{width:14px;height:14px}
+.qp-sample{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 .68rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.qp-stage[data-view="lock"] .qp-v-ussd{opacity:0;transform:translate3d(0,14px,0)}
+.qp-stage[data-view="ussd"] .qp-v-lock{opacity:0;transform:translate3d(0,-14px,0)}
+
+/* ---- the wall switch (it works) ---- */
+.qp-switch{position:absolute;left:calc(var(--ph-x) + var(--ph-w));right:0;top:410px;display:grid;justify-items:center;gap:12px;padding:8px 0;color:#fff}
+.qp-plate{position:relative;display:block;width:58px;height:88px;border-radius:15px;background:linear-gradient(180deg,#fff,#F4EEE6);box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(90,58,28,.16),0 14px 26px rgba(0,6,14,.55)}
+.qp-rocker{position:absolute;left:15px;top:17px;width:28px;height:54px;border-radius:8px;background:linear-gradient(180deg,#FBF7F1 0%,#FBF7F1 49%,#DDD3C5 51%,#EFE8DD 100%);box-shadow:0 0 0 1px rgba(90,58,28,.22),0 2px 4px rgba(90,58,28,.25);transition:transform .16s var(--e-out)}
+.qp-rocker::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--orange-deep);box-shadow:0 0 6px rgba(242,101,41,.8)}
+.qp-switch[aria-pressed="true"] .qp-rocker{transform:scaleY(-1)}
+.qp-switch:active .qp-plate{transform:scale(.96)}
+.qp-plate{transition:transform .2s var(--e-out)}
+.qp-hint{font:600 1.0625rem/1.15 var(--f-text);text-align:center;max-width:5.2em}
+.qp-hint{position:relative;padding-top:15px}
+.qp-hint::before,.qp-hint::after{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--orange-deep)}
+.qp-hint::after{animation:qp-ping 1.8s ease-out infinite}
+@keyframes qp-ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.6);opacity:0}}
+
+.qp-cap{position:absolute;left:20px;right:20px;bottom:0;height:70px;display:grid;align-content:center;font:600 1.0625rem/1.25 var(--f-text);color:rgba(255,255,255,.92)}
+.qp-cap span{grid-area:1/1;transition:opacity .5s ease,transform .7s var(--e-out)}
+.qp-idle .qp-cap-done,.qp-stage:not(.qp-idle) .qp-cap-idle{opacity:0;transform:translate3d(0,8px,0)}
+
+/* ---- the cut: lamps and phone above the dark, only the screen glows ---- */
+.qp-cutting .qp-lamps{z-index:90}
+.qp-cutting .qp-phone{z-index:91}
+.qp-cutting .qp-lamp{opacity:0;transition:none}
+.qp-cutting.qp-b1 .qp-lamp-1,.qp-cutting.qp-b2 .qp-lamp-2,.qp-cutting.qp-b3 .qp-lamp-3{opacity:1;transition:opacity .14s linear}
+.qp-cutting .qp-phone{opacity:0;transition:none}
+.qp-cutting.qp-awake .qp-phone{opacity:1;transition:opacity .45s ease}
+.qp-cutting.qp-awake .qp-glow{opacity:1}
+.qp-off .qp-lamp .qp-bulb{background:#6E6253;box-shadow:none}
+.qp-off .qp-pool{display:none}
+.qp-off .qp-floor{background:rgba(4,10,18,.82)}
+
+.qp-dark{position:fixed;left:0;right:0;top:-12vh;bottom:-12vh;z-index:80;background:#04060A;opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s linear .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qp-dark-on{visibility:visible;transition:none;will-change:opacity}
+.qp-dark-back{transition:opacity .2s linear}
+.qp-local .qp-dark{position:absolute;top:0;bottom:0;border-radius:var(--r-l);z-index:3}
+.qp-local.qp-cutting .qp-lamps{z-index:4}.qp-local.qp-cutting .qp-phone{z-index:5}
+
+.qp-toast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--safe-b));z-index:95;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translate3d(0,18px,0);transition:opacity .35s ease,transform .6s var(--e-out);visibility:hidden}
+.qp-toast span{display:block}
+.qp-toast{align-items:center;gap:12px;margin-inline:auto;width:fit-content;max-width:calc(100vw - 32px);padding:15px 22px 15px 18px;border-radius:22px;background:#0B1826;color:#fff;font:640 clamp(1.2rem,5vw,1.6rem)/1.12 var(--f-display);letter-spacing:-.02em;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.4)}
+.qp-toast i{flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#FFF7C2,#FFCB00 55%,#FA8D25);box-shadow:0 0 0 4px rgba(255,203,0,.22),0 0 18px 4px rgba(255,170,30,.6)}
+.qp-toast-on{opacity:1;transform:none;visibility:visible}
+
+/* ---- the real steps: one pane, the code as the object, the numerals as the picture ---- */
+.qp-how{display:grid;gap:26px}
+.qp-panel{position:relative;display:grid;gap:4px;padding:24px 20px 20px;border-radius:28px}
+.qp-num{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0 12px;-webkit-tap-highlight-color:transparent}
+.qp-num b{font-size:clamp(4rem,21vw,5.8rem);line-height:.92;letter-spacing:-.035em;background:linear-gradient(180deg,#FFB14E 0%,#FA8D25 44%,#F26529 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F26529;transition:transform .35s var(--e-out);transform-origin:0 60%}
+.qp-num:active b{transform:scale(.97)}
+.qp-num span{font:600 var(--fs-eyebrow)/1.3 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--text-soft);text-align:right;max-width:5em}
+.qp-steps li{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;min-height:66px;padding:10px 0;background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.qp-steps b{font-size:2.6rem;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+.qp-steps p{font-size:1.0625rem;line-height:1.4}
+.qp-fee{padding-top:16px;background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.qp-fee h4,.qp-facts h4{font:600 var(--fs-eyebrow)/1.2 var(--f-text);letter-spacing:.18em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:6px}
+.qp-fee-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.qp-fee-row span{display:grid;gap:5px;font:600 1.0625rem/1 var(--f-text);color:var(--blue)}
+.qp-fee-row b{font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.qp-facts{display:grid;gap:16px}
+.qp-facts li{padding:0 0 16px;border-bottom:1px solid var(--line)}
+.qp-facts li:last-child{border-bottom:0;padding-bottom:0}
+.qp-facts p{font-size:1.0625rem;line-height:1.45;color:var(--text-soft)}
+.qp-facts strong{color:var(--text)}
+.qp-cta{display:flex;flex-wrap:wrap;gap:10px}
+
+@media (min-width:560px) and (max-width:959px){
+  .qp-stage{--ph-x:40px;--pic-x:47%;max-width:520px;margin-inline:auto;width:100%}
+}
+@media (min-width:960px){
+  .qp-grid{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-areas:"head stage" "how stage";column-gap:clamp(40px,6vw,96px);row-gap:36px;align-items:start}
+  .qp-head{grid-area:head}.qp-how{grid-area:how}
+  .qp-stage{grid-area:stage;--ph-w:272px;--ph-h:452px;--ph-x:36px;--ph-y:176px;--pic-x:23%;--pic-y:10px;height:720px;align-self:center}
+  .qp-lamp-1{--cord:84px}.qp-lamp-2{left:33%;--cord:40px}.qp-lamp-3{left:calc(100% - 46px);--cord:56px}
+  .qp-lamp{width:34px;margin-left:-17px}.qp-bulb{width:34px;height:34px}.qp-halo{margin-left:-15px}
+  .qp-pool{--p1:11% 100px;--p2:33% 56px;--p3:calc(100% - 46px) 72px;--pr:190px}
+  .qp-switch{top:450px}
+  .qp-plate{width:66px;height:100px}.qp-rocker{left:17px;top:19px;width:32px;height:62px}
+  .qp-hint{max-width:none}
+  .qp-cap{left:36px;font-size:1.15rem;height:84px}
+  .qp-clock{font-size:4.8rem}.qp-dial{font-size:2.9rem;height:74px}
+  .qp-log{gap:10px}.qp-log li{min-height:46px}
+  .qp-panel{padding:32px 34px 28px}
+  .qp-num b{font-size:6.6rem}
+  .qp-toast{bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){.qp-hint::after{display:none}}
+/* #still / reduced motion: only the finished, lit state exists. The other phone screen and the other caption are taken out (not faded out),
+   and nothing here cross-fades, so no capture and no reader can catch the two states on top of each other */
+.is-still .qp-stage,.is-still .qp-stage *,.qp-calm,.qp-calm *{transition:none!important}
+.is-still .qp-v-lock,.is-still .qp-cap-idle,.qp-calm .qp-v-lock,.qp-calm .qp-cap-idle{display:none!important}
+.is-still .qp-stage .qp-v-ussd,.is-still .qp-stage .qp-cap-done,.qp-calm .qp-v-ussd,.qp-calm .qp-cap-done{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .qp-stage,.qp-stage *{transition:none!important}
+  .qp-v-lock,.qp-cap-idle{display:none!important}
+  .qp-stage .qp-v-ussd,.qp-stage .qp-cap-done{opacity:1!important;transform:none!important}
+}

@@ -1,0 +1,22 @@
+/* 88-afford.css - the hints of affordance.js (Afford) in Orbit's own look: DOT LIGHT. The ghost fingertip is the look's lamp (the same
+   bead as the bullets, the Scroll cue and the dial's orb) inside one thin ring; never a stock hand. Labels are the eyebrow's small caps.
+   Night and blue grounds: a warm lamp, a white ring. Orange grounds: a white-hot bead (orange would vanish). Paper and white: the lamp,
+   an ember ring, ink words. */
+:root{--afd-size:34px;--afd-color:#FFF3DC;--afd-glow:rgba(250,141,37,.62);--afd-ink:#fff;--afd-font:var(--f-text)}
+.afd-dot{border:1.5px solid rgba(255,243,220,.9);background:var(--lamp) 50% 50%/36% 36% no-repeat;box-shadow:0 0 0 5px rgba(250,141,37,.13),0 0 20px rgba(250,141,37,.7),inset 0 0 9px rgba(255,196,128,.5)}
+.afd-trail{background:var(--lamp) 50% 50%/26% 26% no-repeat;filter:none}
+.afd-label{font:600 .72rem/1 var(--f-text);letter-spacing:.3em;padding:8px 14px 8px 17px;border-radius:999px;background:rgba(2,26,45,.72);color:#fff;border:1px solid rgba(255,255,255,.16);text-shadow:none}
+.afd-pulse{box-shadow:0 0 0 1.5px rgba(255,243,220,.95),0 0 0 6px rgba(250,141,37,.16),0 0 26px rgba(250,141,37,.6)}
+.t-orange{--afd-glow:rgba(255,255,255,.7)}
+.t-orange .afd-dot{border-color:#fff;background:radial-gradient(circle,#fff 0,#FFF3DC 60%,#FFD9A0 100%) 50% 50%/36% 36% no-repeat;box-shadow:0 0 0 5px rgba(255,255,255,.2),0 0 20px rgba(255,255,255,.85),inset 0 0 9px rgba(255,255,255,.6)}
+.t-orange .afd-trail{background:radial-gradient(circle,#fff 0,#FFE9C4 100%) 50% 50%/26% 26% no-repeat}
+.t-orange .afd-pulse{box-shadow:0 0 0 1.5px #fff,0 0 0 6px rgba(255,255,255,.22),0 0 26px rgba(255,255,255,.75)}
+.t-paper .afd-dot,.t-white .afd-dot{border-color:#F26529}
+.t-paper .afd-pulse,.t-white .afd-pulse{box-shadow:0 0 0 1.5px #FA8D25,0 0 0 6px rgba(250,141,37,.16),0 0 24px rgba(250,141,37,.5)}
+.t-night .afd-dot,.t-blue .afd-dot,.t-ink .afd-dot,.glass .afd-dot{border-color:rgba(255,243,220,.9)}
+/* the Scroll cue answers the nudge and the peek: its word brightens and its lamp swells, twice */
+.hero-nudge .hero-words .hero-scroll b,.hero-peek .hero-scroll2 b{animation:afd-cue-b .85s ease-in-out 2}
+.hero-nudge .hero-words .hero-scroll i,.hero-peek .hero-scroll2 i{animation:afd-cue-i .85s ease-in-out 2}
+@keyframes afd-cue-b{50%{color:#fff;letter-spacing:.4em;text-shadow:0 0 14px rgba(255,196,128,.9)}}
+@keyframes afd-cue-i{50%{transform:scale(1.5) translate3d(0,4px,0);filter:brightness(1.5)}}
+@media (prefers-reduced-motion:reduce){.hero-nudge .hero-scroll b,.hero-nudge .hero-scroll i,.hero-peek .hero-scroll b,.hero-peek .hero-scroll i{animation:none}}

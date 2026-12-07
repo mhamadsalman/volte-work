@@ -1,0 +1,21 @@
+/* 31-doors.css (TIGHT 1207) - four lit doors right under 5G, the ticker glued under them in the same band */
+.doors{position:relative;padding:14px 0 0}
+.dr-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;padding:10px 4px;border-radius:18px;text-align:center;color:#fff;text-decoration:none;
+  background:radial-gradient(90% 70% at 50% 0,rgba(250,141,37,.24),rgba(250,141,37,0) 70%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,236,205,.55);box-shadow:inset 0 1px 0 rgba(255,243,220,.3),0 18px 30px -20px rgba(0,8,18,.9);transition:transform .2s}
+.dr:active{transform:scale(.96)}
+.dr b{font:660 1.02rem/1 var(--f-display);letter-spacing:-.01em}
+.dr b.num{font-size:1.5rem}
+.dr span{font:500 .72rem/1.15 var(--f-text);color:rgba(255,255,255,.66)}
+.doors .mq{margin-top:12px}
+@media (min-width:860px){.dr-row{max-width:760px;margin-inline:auto;gap:14px}.dr{min-height:86px}}
+/* the ticker (moved from 25-marquee.css): true current offers only */
+.mq{position:relative;background:var(--ink);color:#fff;overflow:hidden;overflow:clip;border-block:1px solid rgba(255,255,255,.08)}
+.mq-track{display:flex;width:max-content;animation:mqrun 46s linear infinite;will-change:transform}
+.mq-row{display:flex;flex:none}
+.mq-row li{display:flex;align-items:baseline;gap:.55em;padding:15px 0;margin-right:34px;white-space:nowrap;font:500 1.02rem/1.2 var(--f-text);color:rgba(255,255,255,.8)}
+.mq-row li::before{content:"";align-self:center;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:10px;flex:none}
+.mq-row b{font:640 1.08rem/1 var(--f-display);letter-spacing:-.01em;color:var(--orange)}
+@keyframes mqrun{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}

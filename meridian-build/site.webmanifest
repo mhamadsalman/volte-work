@@ -1,0 +1,15 @@
+{
+ "name": "Meridian MERIDIAN Trading & Contracting",
+ "short_name": "Meridian",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "background_color": "#050f1d",
+ "theme_color": "#050f1d",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

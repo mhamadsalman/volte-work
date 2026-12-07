@@ -1,0 +1,193 @@
+/* 70-shops.css - SHOPS AND COVERAGE: The coast as a line map that draws itself, Orbit's 24 Customer Care centres as orange dots.
+   Prefix sh-. Two maps from one source (Natural Earth): the whole country (a ribbon on a phone, a panorama on a laptop) and
+   Harbor & the Kombos, large. The lines draw by stroke-dashoffset once the map is on screen (.sh-go, a CSS transition, not scrubbed). */
+.sh{overflow:hidden;overflow:clip}
+.sh-head{margin-bottom:clamp(22px,4vw,44px)}
+.sh-head .h1{max-width:13em}
+.sh-atlas{display:grid;gap:18px}
+.sh-map{margin:0;min-width:0}
+.sh-frame{position:relative;width:auto;margin-inline:calc(var(--pad) * -1)}
+.sh-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.sh-land{fill:#fff;fill-opacity:0;transition:fill-opacity .8s ease .3s}
+.sh-line{stroke:var(--navy);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.55,0,.2,1),fill-opacity .8s ease .3s}
+.sh-line:not(.sh-land){fill:none}
+.sh-coast .sh-line{transition-duration:1s}
+.sh-river,.sh-bank{fill:none;stroke:var(--blue);stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.sh-river{transition:stroke-dashoffset 1s cubic-bezier(.5,0,.3,1) .2s}
+.sh-bank{transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1) .6s}
+.sh-coast .sh-bank{transition-delay:.45s}
+.sh-zoom{fill:rgba(250,141,37,.1);stroke:var(--orange-deep);opacity:0;transition:opacity .6s ease .9s,fill .4s}
+.sh-go .sh-land{fill-opacity:1}
+.sh-go .sh-line{stroke-dashoffset:0}
+.sh-go .sh-river,.sh-go .sh-bank{stroke-dashoffset:0}
+.sh-go .sh-zoom{opacity:1}
+.sh-zoom.sh-hot{fill:rgba(250,141,37,.3)}
+/* line weights are in each map's own units: the ribbon is 1257 wide, the coast 700 */
+.sh-rib .sh-line{stroke-width:4.4}.sh-rib .sh-river,.sh-rib .sh-bank{stroke-width:4.4}.sh-rib .sh-zoom{stroke-width:3.4;stroke-dasharray:12 9}
+.sh-coast .sh-line{stroke-width:2.9}.sh-coast .sh-bank{stroke-width:3.2}
+
+.sh-geo{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font:600 .7rem/1.25 var(--f-text);letter-spacing:.24em;text-transform:uppercase;text-align:center;color:rgba(5,57,97,.36);pointer-events:none;opacity:0;transition:opacity .7s ease .8s}
+.sh-geo-w{color:rgba(27,117,187,.62);font-style:italic;letter-spacing:.16em}
+.sh-go .sh-geo{opacity:1}
+.sh-rib .sh-geo{display:none}
+
+/* the dots: a 40 px touch target, a 12 px orange dot, a soft ring that breathes */
+.sh-dot{position:absolute;left:var(--x);top:var(--y);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;transform:scale(.2);transition:opacity .3s ease calc(.32s + var(--i) * 40ms),transform .42s cubic-bezier(.3,1.5,.5,1) calc(.32s + var(--i) * 40ms);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sh-coast .sh-dot{transition-delay:calc(.28s + var(--i) * 38ms)}
+.sh-go .sh-dot{opacity:1;transform:none}
+.sh-dot::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC06E,#FA8D25 55%,#F26529);box-shadow:0 0 0 2px #fff,0 2px 6px rgba(3,22,36,.3);transition:transform .35s var(--e-out)}
+.sh-dot::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--orange-deep);opacity:0;animation:sh-pulse 3.4s var(--e-out) infinite;animation-delay:calc(var(--i) * -.41s)}
+@keyframes sh-pulse{0%{transform:scale(1);opacity:.75}60%,100%{transform:scale(2.6);opacity:0}}
+.sh-hq::before{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--navy);box-shadow:0 0 0 3px var(--orange),0 0 0 4.5px #fff,0 2px 8px rgba(3,22,36,.35)}
+.sh-hq.sh-sel::before{transform:scale(1.2)}
+.sh-sel{z-index:3}
+.sh-sel::before{transform:scale(1.45)}
+.sh-sel::after{border-width:2px;animation-duration:1.9s}
+.sh-rib .sh-dot{width:34px;height:34px;margin:-17px 0 0 -17px}
+.sh-rib .sh-dot::before{width:10px;height:10px;margin:-5px 0 0 -5px;box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(3,22,36,.3)}
+.sh-rib .sh-dot::after{width:10px;height:10px;margin:-5px 0 0 -5px}
+.sh-mini{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--orange-deep);opacity:0;transition:opacity .5s ease .5s}
+.sh-go .sh-mini{opacity:.9}
+
+.sh-tag{position:absolute;white-space:nowrap;font:600 .82rem/1 var(--f-text);letter-spacing:.005em;color:var(--ink);pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 8px #fff;transition:opacity .3s}
+.sh-t-r .sh-tag{left:calc(50% + 17px);top:50%;transform:translateY(-50%)}
+.sh-t-l .sh-tag{right:calc(50% + 17px);top:50%;transform:translateY(-50%)}
+.sh-t-t .sh-tag{left:50%;bottom:calc(50% + 16px);transform:translateX(-50%)}
+.sh-t-b .sh-tag{left:50%;top:calc(50% + 16px);transform:translateX(-50%)}
+/* a label that would sit on the coastline stands clear of it instead, on the water or on open land: its anchor (--ax, --ay) is in the
+   map's own units from the dot, so it keeps its place at every width; the thin leader back to the dot is drawn in the map (.sh-lead) */
+.sh-frame{container-type:inline-size}
+.sh-coast{--u:calc(100cqw / 700.3)}
+.sh-rib{--u:calc(100cqw / 1256.6)}
+.sh-t-lead .sh-tag{top:calc(50% + var(--ay) * .56px);top:calc(50% + var(--ay) * var(--u));transform:translateY(-50%)}
+.sh-lead-l .sh-tag{right:calc(50% - var(--ax) * .56px);right:calc(50% - var(--ax) * var(--u))}
+.sh-lead-r .sh-tag{left:calc(50% + var(--ax) * .56px);left:calc(50% + var(--ax) * var(--u))}
+.sh-lead-t .sh-tag{left:calc(50% + var(--ax) * .56px);left:calc(50% + var(--ax) * var(--u));transform:translate(-50%,-100%)}
+/* the coast labels keep their size relative to the map (a 360 px phone, a narrow laptop column), so what clears the lines at one width clears them at all */
+.sh-coast .sh-tag{font-size:clamp(12px,3.36cqw,14.4px)}
+.sh-lead{stroke:var(--ink);stroke-opacity:.5;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:0;transition:opacity .35s ease calc(.5s + var(--i) * 38ms)}
+.sh-go .sh-lead{opacity:1}
+.sh-sel .sh-tag{color:var(--orange-deep)}
+.sh-rib .sh-tag{opacity:0}
+.sh-rib .sh-sel .sh-tag{opacity:1;font-size:.94rem;color:var(--ink)}
+
+.sh-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;font-size:.94rem;line-height:1.3;color:var(--text-soft)}
+.sh-cap b{font:640 1.06rem/1.2 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+.sh-cap span{display:inline-flex;align-items:center;gap:6px}
+.sh-cap span::before{content:"";flex:none;width:12px;height:14px;border-radius:3px;border:1.5px dashed var(--orange-deep);background:rgba(250,141,37,.12)}
+
+/* the card of the shop you tapped: the one glass, the number as the object */
+.sh-card{position:relative;display:grid;gap:6px;padding:20px 20px 20px;border-radius:26px;color:var(--ink)}
+.sh-card-k{display:flex;align-items:center;gap:9px;font:600 .78rem/1.2 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--orange-deep)}
+.sh-card-k i{width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:var(--lamp-glow)}
+.sh-card-n{font:640 clamp(1.7rem,6.2vw,2.3rem)/1.02 var(--f-display);letter-spacing:-.035em;color:var(--ink)}
+.sh-card-a{font-size:1.0625rem;line-height:1.35;color:var(--text-soft)}
+.sh-card-b{display:flex;gap:10px;margin-top:10px}
+.sh-card-b .btn{min-height:54px;padding-inline:1.1em}
+.sh-call{flex:1 1 auto}
+.sh-dir{flex:none;width:54px;padding:0!important}
+.sh-dir span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sh-call .sh-num{font-family:var(--f-display);font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:.01em;font-size:1.14rem}
+.sh-dir{border:1px solid rgba(3,22,36,.22);color:var(--ink);background:rgba(255,255,255,.5)}
+.is-mouse .sh-dir:hover{background:#fff}
+/* law 45: the pin says what it does (a first-time visitor does not know it opens the map) */
+.sh-tip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;white-space:nowrap;font:600 .7rem/1.2 var(--f-text);letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.sh-tip svg{width:17px;height:17px;flex:none;color:#F26529}
+.sh-tip span{letter-spacing:.01em;text-transform:none;font-weight:500;font-size:.84rem;opacity:.62;margin-left:2px}
+.sh-card.sh-swap .sh-tip{animation:sh-swap .5s var(--e-out) .1s both}
+.sh-card.sh-swap .sh-card-n,.sh-card.sh-swap .sh-card-a,.sh-card.sh-swap .sh-card-k,.sh-card.sh-swap .sh-card-b{animation:sh-swap .5s var(--e-out) both}
+.sh-card.sh-swap .sh-card-a{animation-delay:.04s}.sh-card.sh-swap .sh-card-b{animation-delay:.08s}
+@keyframes sh-swap{0%{opacity:0;transform:translate3d(0,10px,0)}100%{opacity:1;transform:none}}
+
+/* the list: two areas, closed until a tap opens one (on a laptop both stand open) */
+.sh-list{min-width:0;display:grid;gap:0}
+.sh-group{background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.sh-group:last-child{padding-bottom:3px;background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x,radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 100%/9px 3px repeat-x}
+.sh-group-h{margin:0}
+.sh-acc{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:12px;width:100%;min-height:84px;padding:12px 0;text-align:left;-webkit-tap-highlight-color:transparent}
+.sh-acc-t{display:grid;gap:4px;font:640 1.38rem/1.1 var(--f-display);letter-spacing:-.025em;color:var(--text)}
+.sh-acc-t small{font:500 1rem/1.25 var(--f-text);letter-spacing:0;color:var(--text-soft)}
+.sh-acc b{font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--orange-deep)}
+.sh-acc i{position:relative;width:44px;height:44px;border-radius:50%;background:var(--ink);transition:transform .5s var(--e-out),background-color .3s}
+.sh-acc i::before,.sh-acc i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:1px;background:#fff;transition:transform .5s var(--e-out)}
+.sh-acc i::after{transform:rotate(90deg)}
+.sh-acc[aria-expanded="true"] i{background:var(--orange-deep);transform:rotate(180deg)}
+.sh-acc[aria-expanded="true"] i::after{transform:rotate(0deg)}
+.sh-folds .sh-group:not(.sh-group-cur) ul{display:none}
+.sh-folds .sh-group-cur ul{animation:sh-unfold .55s var(--e-out) both;padding-bottom:10px}
+@keyframes sh-unfold{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+.sh-row{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;align-items:center;gap:4px;min-height:52px;border-top:1px solid var(--line)}
+.sh-row-n{position:relative;font:600 1.12rem/1.15 var(--f-text);padding-left:20px;cursor:pointer}
+.sh-row-n::before{content:"";position:absolute;left:2px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--orange);opacity:.9;transition:box-shadow .3s,background-color .3s}
+.sh-row-sel .sh-row-n::before{background:var(--orange-deep);box-shadow:0 0 0 5px rgba(250,141,37,.25)}
+.sh-row-t{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font:640 1.08rem/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--navy)}
+.sh-row-d{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border-radius:50%;border:1px solid var(--line);color:var(--navy);transition:background-color .25s,color .25s,border-color .25s}
+.sh-row-d svg{width:18px;height:18px}
+.is-mouse .sh-row-d:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.is-mouse .sh-row-t:hover{color:var(--orange-deep)}
+
+/* the door: a Customer Care front, the hours on glass standing in front of it */
+.sh-door{position:relative;display:grid;margin-top:26px;min-width:0}
+.sh-shot{position:relative;margin:0 calc(var(--pad) * -1 + 10px);height:min(86vw,360px);border-radius:30px;overflow:hidden;background:#053961;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 40px 60px -34px rgba(110,40,0,.8)}
+.sh-shot img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;object-position:58% 40%;will-change:transform}
+.sh-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,30,51,.16) 0,rgba(2,30,51,0) 34%,rgba(2,30,51,.5) 100%);pointer-events:none}
+.sh-open{position:relative;margin:-84px 0 0;padding:18px 20px 12px;border-radius:26px;display:grid;gap:0}
+.sh .sh-open.glass{background:linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.1) 51%,rgba(255,255,255,0) 60%),radial-gradient(circle,rgba(3,22,36,.05) 0 .8px,rgba(3,22,36,0) 1.3px) 0 0/13px 13px,linear-gradient(172deg,rgba(255,255,255,.95),rgba(255,249,240,.9) 52%,rgba(255,252,247,.94))}
+.sh-open-n{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding-bottom:12px}
+.sh-open-n b{font-size:clamp(4.6rem,24vw,6.4rem);line-height:.84;letter-spacing:-.05em;background:linear-gradient(180deg,#FFB14E 0%,#FA8D25 44%,#F26529 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F26529}
+.sh-open-n span{display:grid;gap:4px;font:640 1.3rem/1.08 var(--f-display);letter-spacing:-.025em;color:var(--ink)}
+.sh-open-n small{font:500 .98rem/1.25 var(--f-text);letter-spacing:0;color:var(--text-soft)}
+.sh-open-k{padding-top:14px;font:600 var(--fs-eyebrow)/1.2 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--orange-deep);background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.sh-open-l li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:50px;padding-top:14px;font:500 1.0625rem/1.2 var(--f-text);color:var(--text-soft);background:radial-gradient(circle,rgba(3,22,36,.2) 0 1px,transparent 1.5px) 0 100%/9px 3px repeat-x}
+.sh-open-l li:last-child{background:none}
+.sh-open-l span{white-space:nowrap}
+.sh-open-l b{font-size:1.08rem;line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.sh-open-5g{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 0 6px;font:500 1.0625rem/1.25 var(--f-text);color:var(--text);background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.sh-open-5g b{font-size:1.9rem;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+.sh-open-5g a{margin-left:auto;font-weight:600;color:var(--text-soft);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+
+.is-still .sh-map *,.is-still .sh-map *::before{transition:none!important}
+@media (prefers-reduced-motion:reduce){.sh-map *{transition-delay:0s!important}.sh-dot::after{animation:none}}
+
+@media (min-width:860px){
+  .sh-atlas{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"rib rib" "coast card" "coast list" "door door";grid-template-rows:auto auto 1fr auto;gap:26px 56px}
+  .sh-rib{grid-area:rib}.sh-coast{grid-area:coast}.sh-card{grid-area:card;align-self:start}.sh-list{grid-area:list}.sh-door{grid-area:door}
+  .sh-frame{margin-inline:0}
+  .sh-rib .sh-line,.sh-rib .sh-river,.sh-rib .sh-bank{stroke-width:1.8}.sh-rib .sh-zoom{stroke-width:1.5;stroke-dasharray:6 5}
+  .sh-coast .sh-line{stroke-width:2}.sh-coast .sh-bank{stroke-width:2.2}
+  .sh-rib .sh-geo{display:block}
+  .sh-rib .sh-tag{opacity:1}
+  .sh-rib .sh-dot::before,.sh-rib .sh-dot::after{width:12px;height:12px;margin:-6px 0 0 -6px}
+  .sh-mini{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+  .sh-tag{font-size:.9rem}
+  .sh-geo{font-size:.74rem}
+  .sh-card{padding:28px 30px 26px}
+  .sh-card-b .btn{flex:0 1 auto}
+  .sh-dir{width:auto;padding-inline:1.2em!important}
+  .sh-dir span{position:static;width:auto;height:auto;clip:auto}
+  .sh-tip{display:none}
+  /* both areas stand open side by side; the heads are plain titles */
+  .sh-list{grid-template-columns:1fr 1fr;gap:0 34px;align-content:start}
+  .sh-group,.sh-group:last-child{background:none;padding:0}
+  .sh-folds .sh-group:not(.sh-group-cur) ul{display:block}
+  .sh-folds .sh-group-cur ul{animation:none;padding:0}
+  .sh-acc{min-height:0;padding:0 0 12px;grid-template-columns:minmax(0,1fr) auto;cursor:default;pointer-events:none}
+  .sh-acc i{display:none}
+  .sh-acc-t{font-size:1.3rem}.sh-acc-t small{display:none}
+  .sh-acc b{font-size:1.5rem}
+  .sh-row{min-height:50px;grid-template-columns:minmax(0,1fr) auto 44px}
+  .sh-row-n{font-size:1.06rem}
+  .sh-row-t{min-height:44px;font-size:1.02rem}
+  .sh-row-d{width:38px;height:38px}
+  .sh-door{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;margin-top:30px}
+  .sh-shot{grid-column:1;grid-row:1;margin:0;height:520px;border-radius:36px}
+  .sh-open{grid-column:2;grid-row:1;margin:0 0 0 -90px;padding:30px 34px 20px}
+  .sh-open-n b{font-size:7.4rem}
+  .sh-open-l b{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){.sh-shot img{transform:none!important}}
+
+/* 1207b - his note on the map: «ok here the glow is backfiring». The glow is for headlines and big numbers only: map labels are clean crisp text,
+   a hairline dark edge for contrast, no halo of any kind */
+#shops .sh-tag{color:#fff;text-shadow:0 1px 1.5px rgba(2,14,26,.9);filter:none;-webkit-font-smoothing:antialiased}
+#shops .sh-sel .sh-tag{color:#FFC27A}

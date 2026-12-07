@@ -1,0 +1,7 @@
+{
+  "_note": "The smart link ninesportcenter.club/app reads this. Paste each store URL when the listing is live, then deploy (bash launch/deploy.sh). Empty = fallback (Android: install from the site / APK; iPhone: «coming to the App Store this week»).",
+  "ios": "",
+  "iosAppId": "",
+  "android": "",
+  "apk": "/app/Nine-Sport-Center.apk"
+}

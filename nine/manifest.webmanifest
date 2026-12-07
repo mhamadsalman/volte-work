@@ -1,0 +1,25 @@
+{
+  "id": "/?app=1",
+  "name": "NINE PADEL CLUB",
+  "short_name": "Nine",
+  "description": "The padel club of the city.: book a court, reserve an event place, your Nine club card.",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FBFDFB",
+  "background_color": "#FBFDFB",
+  "lang": "en",
+  "categories": ["sports", "lifestyle"],
+  "icons": [
+    { "src": "img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book a court", "url": "./?app=1#courts", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Events", "url": "./?app=1#events", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My club", "url": "./?app=1&nine=me#club", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

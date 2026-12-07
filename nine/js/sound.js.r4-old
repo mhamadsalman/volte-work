@@ -1,0 +1,140 @@
+/* G7Sound - the glass court's sound. Pure Web Audio, made in code: nothing to download, nothing licensed.
+   THE WEBSITE SOUND STANDARD: felt, not heard - the page plays at -32 LUFS (+-2), no peak above -10 dBFS, set by ONE
+   constant (LIVE_GAIN). No music. The place's own sound: soft court air, and the padel "pop" of a ball off glass.
+   Starts on the first touch anywhere (no button). No ConvolverNode (a short filtered echo instead), light on phones.
+   Video: with tools/smooth.py's clock (window.__vt) every call is logged to window.__sndlog and
+   window.__renderSound(events, seconds) renders the same soundtrack offline. */
+(function (W) {
+  'use strict';
+  var M = Math;
+  function rng(s) { var a = s >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = M.imul(a ^ a >>> 15, 1 | a); t = t + M.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var LIVE_GAIN = 0.16;   // r4: gate PAGE SOUND LEVEL -31.3 LUFS -> x0.39 (law 13)
+  var NZ = {};
+  function noiseData(R) { var n = M.round(R * 2); if (NZ[n]) return NZ[n]; var d = new Float32Array(n), rr = rng(5); for (var i = 0; i < n; i++) d[i] = rr() * 2 - 1; return (NZ[n] = d); }
+  function Engine(ctx) {
+    var R = ctx.sampleRate, E = {}, r = rng(11);
+    var NOISE = ctx.createBuffer(1, M.round(R * 2), R); NOISE.getChannelData(0).set(noiseData(R));
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.25;
+    var master = ctx.createGain(); master.gain.value = 0; comp.connect(master); master.connect(ctx.destination);
+    // the glass box's own space, without a convolver: two short filtered echoes
+    var dl = ctx.createDelay(0.5); dl.delayTime.value = 0.071; var fb = ctx.createGain(); fb.gain.value = 0.36; var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+    dl.connect(lp); lp.connect(fb); fb.connect(dl); var wet = ctx.createGain(); wet.gain.value = 0.34; lp.connect(wet); wet.connect(comp);
+    var sfx = ctx.createGain(); sfx.connect(comp); var send = ctx.createGain(); send.gain.value = 0.5; sfx.connect(send); send.connect(dl);
+    function pan(node, p) { if (!ctx.createStereoPanner) return node; var s = ctx.createStereoPanner(); s.pan.value = M.max(-1, M.min(1, p || 0)); node.connect(s); return s; }
+    function env(g, t, a, peak, d) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setTargetAtTime(0, t + a, d / 4); }
+    function osc(t, type, f0, f1, fd, a, peak, d, p) {
+      var o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + fd);
+      var g = ctx.createGain(); env(g, t, a, peak, d); o.connect(g); pan(g, p).connect(sfx); o.start(t); o.stop(t + a + d * 1.6 + 0.05);
+    }
+    function noise(t, dur, type, f0, f1, q, peak, a, p) {
+      var s = ctx.createBufferSource(); s.buffer = NOISE; s.loop = true;
+      var bq = ctx.createBiquadFilter(); bq.type = type; bq.Q.value = q; bq.frequency.setValueAtTime(f0, t); bq.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      var g = ctx.createGain(); env(g, t, a, peak, M.max(0.01, dur - a)); s.connect(bq); bq.connect(g); pan(g, p).connect(sfx); s.start(t, r() * 1.5); s.stop(t + dur + 0.5);
+    }
+    function bell(t, f, v, d, p) { [[1, 1], [2.76, 0.28], [5.4, 0.08]].forEach(function (h, i) { osc(t, 'sine', f * h[0], f * h[0], 0, 0.003, v * h[1], d / (1 + i * 0.8), p); }); }
+    var FX = {
+      // the signature: a padel ball off tempered glass - the felt thock, the slap, and the pane ringing after it
+      pop: function (t, o) {
+        o = o || {}; var v = o.v == null ? 1 : o.v, f = o.f || 1, p = o.p || 0;
+        osc(t, 'sine', 205 * f, 118 * f, 0.055, 0.002, 0.46 * v, 0.1, p);
+        noise(t, 0.035, 'bandpass', 1900 * f, 1500 * f, 1.1, 0.38 * v, 0.001, p);
+        osc(t + 0.004, 'sine', 2140 * f, 2140 * f, 0, 0.002, 0.075 * v, 0.42, p); osc(t + 0.004, 'sine', 3370 * f, 3370 * f, 0, 0.002, 0.045 * v, 0.3, p); osc(t + 0.006, 'sine', 5120 * f, 5120 * f, 0, 0.002, 0.016 * v, 0.2, p);
+      },
+      floor: function (t, o) { o = o || {}; osc(t, 'sine', 150, 92, 0.05, 0.003, 0.27 * (o.v || 1), 0.09, o.p); noise(t, 0.03, 'lowpass', 900, 500, 0.7, 0.16 * (o.v || 1), 0.002, o.p); },
+      mesh: function (t, o) { o = o || {}; for (var i = 0; i < 3; i++) noise(t + i * 0.021, 0.03, 'bandpass', 4200 - i * 500, 3600, 5, 0.1, 0.001, o.p); },
+      serve: function (t) { noise(t, 0.2, 'bandpass', 520, 2600, 1.4, 0.2, 0.09, 0); },
+      clear: function (t) { noise(t, 1.3, 'highpass', 2600, 7200, 0.6, 0.07, 0.5, 0); bell(t + 0.1, 1568, 0.12, 2.2, -0.2); bell(t + 0.26, 2093, 0.09, 2.4, 0.2); },
+      whoosh: function (t) { noise(t, 0.8, 'bandpass', 300, 1500, 1.1, 0.14, 0.42, -0.15); noise(t + 0.06, 0.7, 'bandpass', 520, 2100, 1.5, 0.07, 0.4, 0.2); },
+      tick: function (t) { noise(t, 0.016, 'bandpass', 3000, 2600, 2.2, 0.2, 0.001); osc(t, 'sine', 1700, 1700, 0, 0.001, 0.05, 0.03); },
+      tap: function (t) { osc(t, 'sine', 880, 600, 0.06, 0.002, 0.26, 0.09); noise(t, 0.018, 'highpass', 4200, 4200, 0.7, 0.05, 0.001); },
+      ding: function (t) { bell(t, 1318.5, 0.26, 2, -0.15); bell(t + 0.13, 1760, 0.22, 2.4, 0.15); bell(t + 0.27, 2637, 0.09, 2.2, 0); },
+      day: function (t) { noise(t, 2.2, 'bandpass', 200, 1100, 0.9, 0.12, 1.7, 0); bell(t + 1.2, 784, 0.12, 3.2, -0.3); bell(t + 1.5, 1174.7, 0.09, 3.2, 0.3); }
+    };
+    E.fx = function (name, t, o) { if (FX[name]) FX[name](t, o); };
+    // court air: a wide soft breath that never stops, with a slow swell
+    E.bed = function (t) {
+      function layer(type, f, q, lvl, lfo, ph) {
+        var s = ctx.createBufferSource(); s.buffer = NOISE; s.loop = true; var bq = ctx.createBiquadFilter(); bq.type = type; bq.frequency.value = f; bq.Q.value = q;
+        var g = ctx.createGain(); g.gain.value = lvl; var l = ctx.createOscillator(); l.frequency.value = lfo; var lg = ctx.createGain(); lg.gain.value = lvl * 0.45; l.connect(lg); lg.connect(g.gain);
+        s.connect(bq); bq.connect(g); g.connect(comp); s.start(t, ph); l.start(t);
+      }
+      layer('lowpass', 620, 0.4, 0.25, 0.11, 0.2); layer('bandpass', 5200, 0.6, 0.03, 0.07, 0.9);
+    };
+    E.begin = function (t) { master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(LIVE_GAIN, t + 1.8); };
+    E.mute = function (m, t) { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(m ? 0 : LIVE_GAIN, t, 0.12); };
+    return E;
+  }
+
+  var S = { on: false, muted: false };
+  var logMode = !!W.__vt, ctx = null, eng = null, begun = false, listening = false;
+  var UNL = !!W.SoundUnlock && !logMode;
+  if (logMode) W.__sndlog = [];
+  function now() { return logMode ? performance.now() / 1000 : (ctx ? ctx.currentTime + 0.02 : 0); }
+  function log(cmd, arg, o) { W.__sndlog.push({ t: now(), cmd: cmd, arg: arg, o: o }); }
+  var EV = ['pointerdown', 'touchstart', 'touchend', 'pointerup', 'click', 'keydown'], LO = { capture: true, passive: true };
+  function listen(on) { if (UNL || on === listening) return; listening = on; EV.forEach(function (e) { (on ? document.addEventListener : document.removeEventListener).call(document, e, gesture, LO); }); }
+  function silentTick() { try { var o = ctx.createBufferSource(); o.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); o.connect(ctx.destination); o.start(0); } catch (e) { /* */ } }
+  function running() { return ctx && ctx.state === 'running'; }
+  function settle() { if (running()) { listen(false); if (!begun) beginNow(); } }
+  function beginNow() { begun = true; var t = ctx.currentTime + 0.005; eng.begin(t); eng.bed(t); document.dispatchEvent(new Event('g7:sound')); }
+  function gesture() {
+    if (logMode) { listen(false); S.start(); return; }
+    if (S.muted && S.on) return;
+    if (!ctx) { S.start(); return; }
+    if (!running()) { silentTick(); try { var pr = ctx.resume(); if (pr && pr.then) pr.then(settle, function () { /* */ }); } catch (e) { /* */ } }
+    settle();
+  }
+  function build() {
+    if (ctx || logMode) return ctx;
+    var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* */ }
+    try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } }
+    eng = Engine(ctx);
+    ctx.onstatechange = function () { if (running()) settle(); else if (!document.hidden && !S.muted && ctx.state !== 'closed') listen(true); };
+    return ctx;
+  }
+  S.ac = function () { return build(); };
+  S.wants = function () { return !S.muted; };
+  S.heard = function () { return begun; };
+  S.start = function () {
+    if (S.on) { if (S.muted) S.mute(false); else if (ctx && !running()) gesture(); return; }
+    S.on = true; S.muted = false;
+    if (logMode) { begun = true; log('begin'); document.dispatchEvent(new Event('g7:sound')); return; }
+    if (!build()) return;
+    silentTick();
+    try { if (!running()) { var pr = ctx.resume(); if (pr && pr.then) pr.then(settle, function () { /* */ }); } } catch (e) { /* */ }
+    beginNow(); settle();
+  };
+  document.addEventListener('visibilitychange', function () {
+    if (!ctx) return;
+    if (document.hidden) { if (ctx.state === 'running') ctx.suspend(); }
+    else if (!S.muted) { var pr = ctx.resume(); if (pr && pr.then) pr.then(settle, function () { listen(true); }); listen(!running()); }
+  });
+  S.mute = function (m) { S.muted = m; if (logMode) { log('mute', m); return; } if (!eng) return; if (!m && !running()) { ctx.resume(); listen(true); } eng.mute(m, ctx.currentTime); };
+  S.fx = function (name, o) {
+    if (!S.on || S.muted) return;
+    if (logMode) { log('fx', name, o); return; }
+    if (eng && begun) eng.fx(name, now(), o);
+  };
+  S.render = function (events, seconds, rate) {
+    rate = rate || 48000; var oc = new OfflineAudioContext(2, M.ceil(seconds * rate), rate), e = Engine(oc);
+    events.forEach(function (ev) {
+      if (ev.cmd === 'begin') { e.begin(ev.t); e.bed(ev.t); }
+      else if (ev.cmd === 'mute') e.mute(ev.arg, ev.t);
+      else if (ev.cmd === 'fx') e.fx(ev.arg, ev.t, ev.o);
+    });
+    return oc.startRendering();
+  };
+  function wire() {
+    if (UNL) W.SoundUnlock({ context: S.ac, start: S.start, isOn: S.wants, cover: null });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('button, .btn, a, [role="button"]');
+      if (!el || !begun || el.hasAttribute('data-quiet')) return; S.fx('tap');
+    }, true);
+  }
+  listen(true);
+  (W.requestIdleCallback || function (f) { setTimeout(f, 200); })(function () { noiseData(48000); noiseData(44100); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  W.G7Sound = S;
+  W.__renderSound = S.render;
+})(window);

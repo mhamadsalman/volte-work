@@ -1,0 +1,29 @@
+/* 50-orbitpay.css (TIGHT 1207) - one app, the wallet inside (prefix am-). The old Orbitpay css: _cut\1207\orig\50-orbitpay.css */
+.am-anchor{position:absolute;top:0}
+.am-grid{display:grid;gap:18px}
+.am-head{margin-bottom:0}
+.am-hero{position:relative;display:grid;place-items:center;padding:6px 0 0;min-height:0}
+.am-pool{position:absolute;left:50%;bottom:-6%;width:120%;height:46%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(250,141,37,.34),rgba(250,141,37,0));pointer-events:none}
+.am-ring{inset:auto;width:min(78vw,340px);aspect-ratio:1;top:6%;left:50%;margin-left:calc(min(78vw,340px) / -2)}
+.am-phone{position:relative;width:min(56vw,250px);border-radius:30px;padding:7px;background:linear-gradient(160deg,#1c3b55,#06192a);box-shadow:inset 0 1px 0 rgba(255,243,220,.4),0 0 0 1px rgba(255,255,255,.12),0 40px 60px -30px rgba(0,6,14,.95)}
+.am-phone img{display:block;width:100%;height:auto;border-radius:24px}
+.am-gift{position:absolute;right:max(0px,calc(50% - 190px));bottom:10%;display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:18px;color:#fff;
+  background:linear-gradient(180deg,rgba(9,40,64,.86),rgba(3,22,36,.9));border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,236,205,.6);box-shadow:0 20px 34px -18px rgba(0,6,14,.9)}
+.am-gift b{font:680 2.1rem/1 var(--f-display);letter-spacing:-.03em}
+.am-gift b i{font-style:normal;font-size:.5em;margin-left:2px}
+.am-gift span{font:500 .78rem/1.2 var(--f-text);color:rgba(255,255,255,.75)}
+.am-side{display:grid;gap:12px}
+.am-codes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.am-code{display:flex;flex-direction:column;gap:4px;margin:0;padding:12px 16px;border-radius:18px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,236,205,.5)}
+.am-code small{font:600 .68rem/1.2 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.am-code b{font:680 1.7rem/1 var(--f-display);letter-spacing:-.02em}
+.am-code b small{font-size:.6em;letter-spacing:0;color:inherit;text-transform:none}
+a.am-code{background:radial-gradient(90% 80% at 50% 0,rgba(250,141,37,.3),rgba(250,141,37,0) 70%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.am-acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.am-acts li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:500 .76rem/1.15 var(--f-text);color:rgba(255,255,255,.82)}
+.am-acts i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}
+.am-acts svg{width:22px;height:22px;fill:none;stroke:#FFD08A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-stores{display:flex;gap:10px;margin:2px 0 0}
+.am-stores .btn{flex:1;justify-content:center}
+.am .sheet-row{margin-top:0}
+@media (min-width:860px){.am-grid{grid-template-columns:1fr 1fr;align-items:center;column-gap:56px}.am-head{grid-column:1/-1}.am-phone{width:280px}}

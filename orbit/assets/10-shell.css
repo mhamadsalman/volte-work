@@ -1,0 +1,78 @@
+/* 10-shell.css - the header, the menu sheet, the footer and the phone bar (prefixes: hdr- menu- snd- ftr- bar-) */
+html{scroll-padding-top:var(--hdr-h)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--hdr-h);display:flex;align-items:center;gap:10px;padding:0 max(14px,calc(var(--pad) - 6px));color:#fff;transition:transform .5s var(--e-out)}
+.hdr::before{content:"";position:absolute;inset:0;background:rgba(2,30,51,.97);border-bottom:1px solid rgba(255,255,255,.08);opacity:0;transition:opacity .35s}
+.hdr-solid::before{opacity:1}
+.hdr>*{position:relative}
+.hdr-logo{display:flex;align-items:center;gap:9px;min-height:48px;margin-right:auto;color:#fff}
+.hdr-orb{position:relative;width:38px;height:38px;flex:none;color:var(--orange);display:block}
+.hdr-orb .orb-svg{width:100%;height:100%;transition:opacity .4s}
+.hdr-orb canvas{max-width:none;position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px)}
+.hdr-orb.orb-live .orb-svg{opacity:0}
+.hdr-wm{height:19px;width:auto;color:#fff}
+.hdr-nav{display:none;align-items:center;gap:4px;margin-right:6px}
+.hdr-nav a{font:600 .95rem/1 var(--f-text);padding:12px 12px;border-radius:999px;color:rgba(255,255,255,.86);transition:color .2s,background-color .2s}
+.is-mouse .hdr-nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.snd,.hdr-menu{height:44px;min-width:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.snd-bars{display:flex;align-items:center;gap:3px;height:16px}
+.snd-bars i{display:block;width:2.5px;height:100%;border-radius:2px;background:currentColor;transform-origin:50% 50%;transform:scaleY(.28);transition:transform .3s}
+.snd-on .snd-bars i{animation:sndb 1.1s ease-in-out infinite}
+.snd-on .snd-bars i:nth-child(2){animation-delay:-.45s}.snd-on .snd-bars i:nth-child(3){animation-delay:-.8s}.snd-on .snd-bars i:nth-child(4){animation-delay:-.2s}
+.snd-off .snd{color:rgba(255,255,255,.55)}
+.snd-off .snd-bars{position:relative}
+.snd-off .snd-bars::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;border-radius:2px;background:currentColor;transform:rotate(-38deg)}
+@keyframes sndb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.hdr-menu{padding:0 16px 0 14px;font:600 .95rem/1 var(--f-text)}
+.hdr-menu-ic{display:grid;gap:5px;width:18px}
+.hdr-menu-ic i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--e-out)}
+.menu-open .hdr-menu-ic i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-open .hdr-menu-ic i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.menu-open .hdr::before{opacity:1}
+.menu{position:fixed;inset:0;z-index:55;background:var(--night);color:#fff;padding:calc(var(--hdr-h) + 10px) var(--pad) calc(28px + var(--safe-b));overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translate3d(0,-10px,0);transition:opacity .3s,transform .45s var(--e-out)}
+.menu[hidden]{display:none}
+.menu-open .menu{opacity:1;transform:none}
+.menu-list{display:grid;max-width:720px;margin-inline:auto}
+.menu-list a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font:620 clamp(1.35rem,5.4vw,1.9rem)/1.1 var(--f-display);letter-spacing:-.02em;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu-list a::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none;transform:scale(.6);opacity:.7}
+@media (min-width:1080px){.hdr-nav{display:flex}.hdr-menu{display:none}.hdr-wm{height:21px}}
+
+/* ---- the phone bar: the two things a customer really does ---- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + var(--safe-b));background:rgba(2,30,51,.97);border-top:1px solid rgba(255,255,255,.1);transform:translate3d(0,110%,0);transition:transform .5s var(--e-out)}
+.bar-on .bar{transform:none}
+.bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font:600 1rem/1.1 var(--f-text);color:#fff;background:rgba(255,255,255,.1);text-align:center}
+.bar a.bar-main{background:var(--grad-orange);color:var(--ink)}
+.bar svg{width:18px;height:18px;flex:none}
+.bar small{display:block;font:600 .74rem/1 var(--f-text);opacity:.8;margin-top:3px}
+@media (min-width:860px){.bar{display:none}}
+@media (max-width:859px){body{padding-bottom:0}.ftr{padding-bottom:calc(84px + var(--safe-b))}}
+
+/* ---- footer ---- */
+.ftr{position:relative;background:var(--night);color:#fff;overflow:hidden;overflow:clip;--text:#fff;--text-soft:rgba(255,255,255,.74);--line:rgba(255,255,255,.14)}
+.ftr-top{position:relative;display:grid;gap:28px;padding:clamp(64px,10vw,120px) 0 36px}
+.ftr-orb{position:absolute;right:-22vw;top:-10vw;width:min(92vw,720px);aspect-ratio:1;opacity:.5;pointer-events:none;color:var(--orange)}
+.ftr-orb canvas,.ftr-orb .orb-svg{width:100%;height:100%}
+.ftr-orb.orb-live .orb-svg{display:none}
+.ftr-slogan{font:640 clamp(2.4rem,9vw,5.6rem)/.92 var(--f-display);letter-spacing:-.045em;max-width:9em;text-wrap:balance}
+.ftr-slogan span{color:var(--orange)}
+.ftr-grid{position:relative;display:grid;gap:28px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.ftr h3{font:600 .82rem/1.2 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.ftr li a,.ftr li span{display:inline-flex;align-items:center;min-height:40px;color:var(--text-soft);font-size:1.02rem}
+.ftr li a{color:#fff}
+.is-mouse .ftr li a:hover{color:var(--orange)}
+.ftr-soc{display:flex;flex-wrap:wrap;gap:10px}
+.ftr-soc a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font:600 .95rem/1 var(--f-text)}
+.ftr-end{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--text-soft);font-size:.94rem}
+.ftr-end b{color:#fff;font-weight:600}
+@media (min-width:860px){.ftr-grid{grid-template-columns:1.2fr 1fr 1fr 1fr}.ftr-orb{right:-8vw;top:-6vw;opacity:.6}}
+/* footer: the calm orb stays behind the words; two columns on a phone so the footer earns its height */
+.ftr-orb{opacity:.24;right:-34vw;top:-16vw}
+.ftr-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
+.ftr-grid>div:last-child{grid-column:1/-1}
+.ftr-top{gap:16px;padding:clamp(56px,9vw,110px) 0 30px}
+@media (min-width:860px){.ftr-grid{grid-template-columns:1.2fr 1fr 1fr 1.1fr;gap:28px 40px}.ftr-grid>div:last-child{grid-column:auto}.ftr-orb{right:-16vw;top:-14vw;opacity:.3;width:min(60vw,760px)}}
+/* over the hero's orange flood the logo's dots are white (20-hero.js sets .hdr-flood) */
+.hdr-flood .hdr:not(.hdr-solid) .hdr-orb{color:#fff}
+.hdr-flood .hdr:not(.hdr-solid) .hdr-orb canvas{opacity:0}
+.hdr-flood .hdr:not(.hdr-solid) .hdr-orb.orb-live .orb-svg{opacity:1}
+.hdr-orb canvas{transition:opacity .4s}
+.hdr-flood .hdr:not(.hdr-solid) .snd,.hdr-flood .hdr:not(.hdr-solid) .hdr-menu{background:rgba(3,22,36,.16);border-color:rgba(3,22,36,.18)}

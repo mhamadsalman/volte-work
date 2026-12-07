@@ -1,0 +1,138 @@
+/* 89-finish.css - build 1205a: the finish layer. Loaded after every section, it raises the whole class at once:
+   the chrome (header, phone bar, footer), the light that drifts on the orange grounds, the two real pictures.
+   Every glow here is PAINTED (gradients, a grain tile): no backdrop-filter, no live blur. Only transform moves, and only while its section is on screen. */
+
+/* ---- header: a pane of night glass with a hairline of orange light under it ---- */
+.hdr::before{background:linear-gradient(180deg,#032036,#021A2D);border-bottom:0;box-shadow:0 12px 30px -18px rgba(0,10,20,.8)}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(250,141,37,0),rgba(250,141,37,.55) 30%,rgba(255,203,0,.5) 50%,rgba(250,141,37,.55) 70%,rgba(250,141,37,0));opacity:0;transition:opacity .35s;pointer-events:none}
+.hdr-solid::after,.menu-open .hdr::after{opacity:1}
+.snd,.hdr-menu{height:44px;min-width:44px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.hdr-menu{font-weight:500;letter-spacing:.02em}
+.hdr-nav a{font-weight:500}
+.menu{background:radial-gradient(700px 520px at 100% 0,rgba(250,141,37,.16),rgba(250,141,37,0) 66%),radial-gradient(700px 600px at -100px 70%,rgba(27,117,187,.3),rgba(27,117,187,0) 66%),var(--night)}
+.menu-list a{font-weight:560}
+
+/* ---- the offer strip: quieter, lit by a hairline ---- */
+.mq{background:linear-gradient(180deg,#031A2C,#02131F);border-block:0;box-shadow:inset 0 1px 0 rgba(250,141,37,.38),inset 0 -1px 0 rgba(255,255,255,.06)}
+.mq-row li{font-weight:400;color:rgba(255,255,255,.72);padding:14px 0}
+.mq-row li::before{width:5px;height:5px;box-shadow:0 0 10px rgba(250,141,37,.9)}
+
+/* ---- the phone bar: a floating pane; orange is its light, not its paint ---- */
+@media (max-width:859px){
+  .bar{left:10px;right:10px;bottom:calc(10px + var(--safe-b));padding:6px;gap:6px;border-radius:22px;border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.2);
+    background:linear-gradient(180deg,#0A3252,#031A2C);box-shadow:0 18px 36px -14px rgba(0,10,20,.75),0 2px 6px rgba(0,10,20,.3);transform:translate3d(0,150%,0)}
+  .bar a{min-height:46px;border-radius:16px;background:none;font-weight:600;font-size:.98rem;color:rgba(255,255,255,.92)}
+  .bar a.bar-main{background:linear-gradient(180deg,rgba(250,141,37,.24),rgba(250,141,37,.1));color:#FFC27A;box-shadow:inset 0 0 0 1px rgba(250,141,37,.55),inset 0 1px 0 rgba(255,214,150,.35),0 0 22px -4px rgba(250,141,37,.55)}
+  .bar small{font-weight:500;opacity:.7}
+  .bar::before{content:"";position:absolute;z-index:-1;left:-11px;right:-11px;top:-26px;bottom:calc(-11px - var(--safe-b));background:linear-gradient(180deg,rgba(2,19,31,0) 0,rgba(2,19,31,.5) 34%,rgba(2,19,31,.9) 70%,#02131F 100%);pointer-events:none}   /* the bar closes the screen: nothing peeks out under it */
+  .ftr{padding-bottom:calc(92px + var(--safe-b))}
+}
+
+/* ---- footer: the same night as the hero, with light ---- */
+.ftr{background:url(grain.png),radial-gradient(760px 560px at 100% 0,rgba(250,141,37,.2),rgba(250,141,37,0) 64%),radial-gradient(760px 700px at -140px 60%,rgba(27,117,187,.3),rgba(27,117,187,0) 66%),linear-gradient(180deg,#021A2D,#02131F);background-repeat:repeat,no-repeat,no-repeat,no-repeat}
+.ftr-slogan{font-weight:640}
+.ftr h3{font-weight:600;letter-spacing:.22em;font-size:.74rem}
+.ftr-soc a{font-weight:500;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.ftr-end b{font-weight:600}
+
+/* ---- light that drifts on the orange (two painted orbs: transform only, paused off screen by .offscr) ---- */
+.bd-sky::before,.bd-sky::after{content:"";position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.bd-sky::before{left:-18%;top:6%;width:min(92vw,620px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,224,150,.5),rgba(255,214,120,.2) 46%,rgba(255,203,0,0) 100%);animation:lx-drift-a 26s ease-in-out infinite alternate}
+.bd-sky::after{right:-26%;top:44%;width:min(104vw,700px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(190,44,4,.46),rgba(196,48,6,.2) 50%,rgba(196,48,6,0) 100%);animation:lx-drift-b 32s ease-in-out infinite alternate}
+@keyframes lx-drift-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(34%,22%,0) scale(1.18)}}
+@keyframes lx-drift-b{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-30%,-24%,0) scale(.92)}}
+
+@media (prefers-reduced-motion:reduce){.bd-sky::before,.bd-sky::after{animation:none}}
+
+/* ---- 5G: Orbit's own campaign picture, standing in its own light ---- */
+
+/* ---- firsts: the 2026 card shows the house itself ---- */
+
+
+
+/* ---- finish: cards, chips and numerals across the page ---- */
+.lead{font-weight:400}
+.sec-head{gap:18px}
+
+
+
+
+/* ================= build 1205b: everything basic rebuilt in DOT LIGHT ================= */
+/* ---- lit surfaces: the active choice is always white-hot orange ---- */
+.fg-go,.bd-tabs-thumb,.bd-ussd,.fg-done .fg-clock{background:var(--lit)}
+.fg-picked .fg-plan-v{background:none;-webkit-text-fill-color:currentColor}
+.bd-tabs-thumb{box-shadow:var(--lit-glow)}
+.bd-tab[aria-selected="true"],.is-mouse .bd-tab[aria-selected="true"]:hover{color:var(--ink)}
+.bd-ussd{color:var(--ink);box-shadow:var(--lit-glow)}
+/* ---- lamps for every bullet ---- */
+.mq-row li::before,.fg-places li::before,.menu-list a::after{background:var(--lamp);box-shadow:var(--lamp-glow)}
+.menu-list a::after{transform:none;opacity:1;width:7px;height:7px}
+@media (max-width:859px){.bar a.bar-main::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:var(--lamp-glow)}}
+.chip{border:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---- 5G: a Dot Light Night set-piece ---- */
+.fg-sec{background:url(grain.png),radial-gradient(900px 640px at 70% 330px,rgba(250,141,37,.2),rgba(250,141,37,0) 66%),radial-gradient(900px 800px at -200px 900px,rgba(27,117,187,.4),rgba(27,117,187,0) 66%),linear-gradient(180deg,#02131F 0%,#021E33 16%,#032A47 58%,#04365C 100%);background-repeat:repeat,no-repeat,no-repeat,no-repeat}
+.fg-hz{position:absolute;left:0;right:0;top:150px;height:520px;background:url(dl-night.webp) center top/max(100%,820px) auto no-repeat;will-change:transform}
+.fg-sec::after{content:"";position:absolute;left:0;right:0;bottom:0;height:520px;background:url(dl-night.webp) center bottom/max(100%,760px) auto no-repeat;pointer-events:none}
+.fg-sec>.wrap{position:relative;z-index:1}
+.fg-go{color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 0 0 1px rgba(255,217,160,.5),0 0 30px rgba(250,141,37,.75),0 0 90px rgba(250,141,37,.42)}
+.fg-core::after{content:"";position:absolute;inset:7%;border-radius:50%;border:3px dotted rgba(255,196,120,.8);animation:dl-turn 50s linear infinite;pointer-events:none;transition:opacity .4s}
+.fg-run .fg-core::after,.fg-done .fg-core::after{opacity:.25}
+.fg-v,.fg-plan-v{background:linear-gradient(180deg,#fff 0%,#fff 34%,#C9DCF0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+/* the 14 places: a constellation of lamps on dotted lines, not grey chips */
+.fg-places{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.fg-places li{display:flex;min-height:44px;padding:0;border-radius:0;background:radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.5px) 0 100%/9px 3px repeat-x;font-weight:500;gap:11px}
+.fg-places li::before{width:7px;height:7px}
+.fg-note{border-top:0;background:radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+@media (min-width:960px){.fg-places{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---- the Q dial, futuristic: a halo of light dots, a living orb of the logo's dots, a core of night glass, a tail of light ---- */
+.bd-track{stroke:rgba(3,22,36,.34);stroke-width:5;stroke-dasharray:.1 13.566}
+.bd-arc{stroke:#FFF8EA;stroke-width:7.5}
+.bd-arc-glow{stroke-width:21;opacity:.62}
+.bd-ticks line{stroke-dasharray:.1 100;stroke-width:2.8;opacity:.34}
+.bd-ticks line.bd-major{stroke-width:4.6;opacity:.55}
+.bd-ticks line.bd-lit{stroke:#fff;opacity:1}
+.bd-stops circle.bd-lit{fill:#FFF3DC}
+.bd-bead{background:radial-gradient(circle at 50% 50%,#FFD9A0 0,#FFB45E 30%,#FA8D25 62%,#F26529 100%);border:0;box-shadow:0 0 0 1px rgba(255,243,220,.7),0 0 14px rgba(255,236,205,.95),0 0 40px rgba(250,141,37,.85),0 8px 16px rgba(110,34,0,.3)}
+.bd-bead::after{left:9%;top:9%;width:82%;height:82%;border-radius:50%;background:url(orb-white.svg) center/100% no-repeat;transform:none;animation:dl-turn 14s linear infinite}
+.bd-tail{width:3%;margin-left:-1.5%;height:25%;border:0;transform:rotate(-45deg) translateY(158%);background:linear-gradient(180deg,#FFF3DC 0,rgba(255,217,160,.85) 28%,rgba(250,141,37,.4) 68%,rgba(250,141,37,0) 100%);box-shadow:0 0 12px rgba(255,236,205,.85),0 0 34px rgba(250,141,37,.55)}
+.bd-lens{color:#fff;border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,236,205,.6);background:
+    radial-gradient(circle,rgba(255,200,130,.16) 0 .8px,rgba(255,200,130,0) 1.3px) 0 0/12px 12px,
+    radial-gradient(110% 80% at 30% 0,rgba(90,160,230,.42),rgba(90,160,230,0) 56%),
+    radial-gradient(90% 60% at 60% 110%,rgba(250,141,37,.4),rgba(250,141,37,0) 70%),
+    linear-gradient(165deg,#0A3C62,#031624 72%);
+  box-shadow:inset 0 2px 0 rgba(255,243,220,.4),inset 0 -16px 30px -10px rgba(250,141,37,.3),0 14px 30px rgba(80,20,0,.5),0 0 0 6px rgba(255,255,255,.2)}
+.bd-price{color:#fff;background:none;text-shadow:none}
+.bd-ci{background:linear-gradient(180deg,#fff 18%,#FFE9C8 62%,#FFC98A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.bd-kicker{color:var(--warm);opacity:1}
+.bd-gets{font-weight:600}
+.bd-valid{opacity:.76}
+@media (prefers-reduced-motion:reduce){.bd-bead::after,.fg-core::after{animation:none}}
+
+
+/* ================= build 1205d ================= */
+/* the hero's end frame: the app Orbit is promoting now, on the same glass */
+/* the app section, now second: the gift and the stores up front */
+/* the firsts ledger, as it was, now opening the firsts timeline */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* the power cut speaks */
+.qp-oops{position:absolute;left:0;right:0;top:calc(12vh + 92px);display:grid;gap:8px;justify-items:center;text-align:center;padding:0 24px;color:#fff;pointer-events:none}
+.qp-oops b{font:640 clamp(1.7rem,7.4vw,2.6rem)/1.05 var(--f-display);letter-spacing:-.03em;opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s var(--e-out),transform .7s var(--e-out)}
+.qp-oops span{font:500 1.12rem/1.3 var(--f-text);color:rgba(255,255,255,.72);opacity:0;transform:translate3d(0,8px,0);transition:opacity .6s var(--e-out),transform .8s var(--e-out)}
+.qp-o1 .qp-oops b,.qp-o2 .qp-oops span{opacity:1;transform:none}
+.qp-local .qp-oops{top:14px}
+.sec.lg{padding-bottom:calc(var(--sec-y,72px) + 96px)}   /* the pane's shadow dies before the section melts into the night below */

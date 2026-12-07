@@ -1,0 +1,225 @@
+/* 38-bundles.css - THE Q DIAL (prefix bd-). A frosted glass ring on Orbit's orange that the thumb turns.
+   Glass is painted on phones (gradients + inner highlights); a real backdrop blur only where base.css allows it (laptop).
+   Only the ring band takes the touch (touch-action:none); everything else lets the page scroll (pan-y). */
+.bd{overflow:hidden;overflow:clip;touch-action:pan-y;--bd-d:min(354px,calc(100vw - 36px))}
+.bd :focus-visible{outline-color:var(--ink)}
+.bd [data-rv].rv-in{clip-path:none}   /* base.css clips a revealed box; here the glass throws its shadow and glow outside it */
+.bd-sky{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(255,255,255,0) 0,rgba(255,255,255,0) min(74vw,548px),rgba(255,255,255,.2) min(74vw,548px),rgba(255,255,255,.2) calc(min(74vw,548px) + 1px),rgba(255,255,255,0) calc(min(74vw,548px) + 1.5px)),
+    radial-gradient(min(60vw,450px) min(60vw,450px) at 92% 18%,rgba(255,203,0,.34),rgba(255,203,0,0)),
+    radial-gradient(min(52vw,380px) min(52vw,380px) at 4% 86%,rgba(233,72,15,.5),rgba(233,72,15,0))}
+.bd-wrap{position:relative;display:grid;gap:22px;justify-items:center}
+.bd-copy{width:100%;display:grid;gap:22px;justify-items:start}
+.bd-head{margin-bottom:0}
+.bd-head .lead{color:var(--ink);opacity:.86}
+
+/* ---- the family switch: a glass track, an ink thumb that slides ---- */
+.bd-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:430px;padding:5px;border-radius:var(--r-pill);--bd-i:0;justify-self:center}
+.bd-tabs-thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) / 3);border-radius:var(--r-pill);background:linear-gradient(160deg,#0B3552,var(--ink));box-shadow:0 6px 16px rgba(3,22,36,.35),inset 0 1px 0 rgba(255,255,255,.22);transform:translate3d(calc(var(--bd-i) * 100%),0,0);transition:transform .55s var(--e-out)}
+.bd-tab{position:relative;z-index:1;min-height:48px;padding:0 6px;border-radius:var(--r-pill);font:600 1.0625rem/1 var(--f-text);color:var(--ink);transition:color .3s}
+.bd-tab[aria-selected="true"]{color:#fff}
+
+/* ---- the dial ---- */
+.bd-stage{width:100%;display:grid;justify-items:center;gap:16px}
+.bd-dial{position:relative;width:var(--bd-d);height:var(--bd-d);container-type:inline-size;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bd-halo{position:absolute;inset:-4.6%;border-radius:50%;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);
+  background:
+    radial-gradient(circle at 80% 15%,rgba(255,238,150,.95) 0,rgba(255,203,0,.5) 11%,rgba(255,203,0,0) 27%),
+    radial-gradient(circle at 13% 82%,rgba(226,62,8,.7) 0,rgba(226,62,8,0) 26%),
+    radial-gradient(closest-side,rgba(255,221,110,.72) 0,rgba(255,203,0,.34) 62%,rgba(255,203,0,0) 100%)}
+.bd-halo::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,34,0,.42),rgba(110,34,0,0))}
+/* the Q's tail: a glossy capsule that leaves the ring at half past four, where the dial ends */
+.bd-tail{position:absolute;left:50%;top:50%;width:7.4%;height:23%;margin-left:-3.7%;border-radius:999px;transform-origin:50% 0;transform:rotate(-45deg) translateY(170%);
+  background:linear-gradient(90deg,#FFD25A 0,#FFB02E 34%,#F26529 100%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 5px rgba(140,40,0,.35),0 8px 18px rgba(110,34,0,.35)}
+.bd-plate{position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(120% 90% at 30% 6%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 46%),
+    radial-gradient(90% 70% at 76% 100%,rgba(255,214,150,.55) 0,rgba(255,214,150,0) 60%),
+    linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,247,238,.5) 52%,rgba(255,255,255,.66));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(255,255,255,.4),inset 0 -22px 40px rgba(242,101,41,.16),0 34px 60px -18px rgba(110,34,0,.5),0 10px 24px rgba(110,34,0,.16)}
+.bd-plate::after{content:"";position:absolute;inset:3.2%;border-radius:50%;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 6px rgba(120,45,0,.1)}
+.bd-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bd-svg-arc{will-change:transform}
+.bd-track{stroke:rgba(3,22,36,.15);stroke-width:15;stroke-linecap:round}
+.bd-ticks line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;opacity:.26;transition:opacity .35s}
+.bd-ticks line.bd-major{stroke-width:2.6;opacity:.5}
+.bd-ticks line.bd-lit{opacity:.95}
+.bd-stops circle{fill:rgba(3,22,36,.3);transition:fill .3s,opacity .3s}
+.bd-stops circle.bd-lit{fill:#fff}
+.bd-arc{stroke-width:15;stroke-linecap:round}
+.bd-arc-glow{stroke-width:30;stroke-linecap:round;opacity:.26}
+.bd-arm{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;will-change:transform}   /* a point at the centre: only the bead has a size */
+.bd-knob{position:absolute;left:-23px;top:-177px;width:46px;height:46px;left:-6.5cqw;top:-50cqw;width:13cqw;height:13cqw;display:block}
+.bd-bead{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 27%,#fff 0,#FFF2C6 14%,#FFC046 38%,#F78A1F 62%,#E9480F 100%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 8px 16px rgba(110,34,0,.5),0 2px 4px rgba(110,34,0,.35),inset 0 -5px 9px rgba(150,40,0,.4),inset 0 3px 4px rgba(255,255,255,.9)}
+.bd-bead::after{content:"";position:absolute;left:18%;top:11%;width:44%;height:30%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-24deg)}
+/* the only part that takes the touch: the ring (the lens above it covers the centre) */
+.bd-band{position:absolute;inset:-8px;border-radius:50%;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+/* the bead is the handle: it sits above the ring and takes the whole touch, in every direction */
+.bd-arm{z-index:4}
+.bd-knob{pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.bd-knob::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+.bd-band:focus-visible{border-radius:50%;outline-offset:2px}
+.bd-grab .bd-band{cursor:grabbing}
+.bd-lens{position:absolute;inset:13.4%;border-radius:50%;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw;text-align:center;color:var(--ink);
+  background:
+    radial-gradient(110% 80% at 32% 4%,#fff 0,rgba(255,255,255,0) 52%),
+    linear-gradient(160deg,rgba(255,255,255,.93),rgba(255,246,234,.8) 60%,rgba(255,236,214,.86));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -18px 34px rgba(250,141,37,.2),0 12px 26px rgba(110,34,0,.26),0 2px 5px rgba(110,34,0,.16)}
+.bd-kicker{font:600 12px/1.2 var(--f-text);font-size:3.4cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.72;white-space:nowrap}
+.bd-price{font-size:66px;font-size:18.8cqw;color:var(--ink);white-space:nowrap;display:flex;align-items:flex-start;justify-content:center}
+.bd-price small{font-size:.4em;margin:.2em .1em 0 0;vertical-align:0;opacity:.78}
+.bd-num{display:inline-flex}
+.bd-c{display:inline-grid;overflow:hidden;height:1.02em;line-height:1.02;padding:0 .01em}
+.bd-ci{grid-area:1/1;display:block;will-change:transform}
+.bd-gets{font:650 18px/1.2 var(--f-text);font-size:5.1cqw;letter-spacing:-.01em;white-space:nowrap}
+.bd-valid{font:600 17px/1.2 var(--f-text);font-size:4.8cqw;opacity:.8;white-space:nowrap}
+.bd-roll{display:inline-grid;justify-items:center;overflow:hidden;padding:.08em .1em;margin:-.08em -.1em}
+.bd-ri{grid-area:1/1;display:block;will-change:transform,opacity}
+.bd-ussd{margin-top:1.6cqw;min-height:44px;padding:.45em 1.05em .45em .85em;box-shadow:0 8px 18px rgba(3,22,36,.3),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .3s var(--e-out)}
+.bd-ussd:active{transform:scale(.96)}
+.bd-ussd svg{flex:none}
+
+/* ---- under the dial ---- */
+.bd-ctrl{width:100%;max-width:var(--bd-d);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center}
+.bd-step{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 22px rgba(110,34,0,.26);transition:transform .3s var(--e-out),opacity .3s}
+.bd-step:active{transform:scale(.92)}
+.bd-step[disabled]{opacity:.38;cursor:default}
+.bd-how{text-align:center;font:600 1.0625rem/1.3 var(--f-text);color:var(--ink)}
+.bd-how span{display:block;font-weight:500;opacity:.82}
+.bd-note{max-width:34em;text-align:center;font:500 1.0625rem/1.45 var(--f-text);color:var(--ink);opacity:.86;min-height:4.35em}
+
+/* ---- also on Orbit + the whole list ---- */
+.bd-more{width:100%;display:grid;gap:16px;justify-items:center;margin-top:6px}
+.bd-also{width:100%;display:grid;gap:12px}
+.bd-also-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 16px 16px 18px;border-radius:var(--r-m);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 36px rgba(110,34,0,.2)}
+.bd-also-k{grid-column:1/-1;font:600 12.5px/1.2 var(--f-text);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.bd-also-n{font:640 1.35rem/1.1 var(--f-display);letter-spacing:-.02em}
+.bd-also-l{grid-column:1;font:500 1.0625rem/1.35 var(--f-text)}
+.bd-also-l b{font-weight:640}
+.bd-also-d{grid-column:2;grid-row:2/4;display:grid;justify-items:center;gap:4px}
+.bd-then{font:600 .9rem/1.2 var(--f-text);opacity:.8;white-space:nowrap}
+.bd-all-btn svg{transition:transform .4s var(--e-out)}
+.bd-all-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bd-all{width:100%;display:grid;gap:14px;align-items:start}
+.bd-all[hidden]{display:none}
+.bd-fam{padding:18px 14px 16px;display:grid;gap:12px;animation:bd-in .7s var(--e-out) both}
+.bd-fam:nth-child(2){animation-delay:.05s}.bd-fam:nth-child(3){animation-delay:.1s}.bd-fam:nth-child(4){animation-delay:.15s}.bd-fam:nth-child(5){animation-delay:.2s}
+@keyframes bd-in{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.bd-fam-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.bd-fam-h h3{font:640 1.35rem/1.1 var(--f-display);letter-spacing:-.02em;color:#0A1F33}
+.bd-fam-k{grid-column:1;font:500 1rem/1.3 var(--f-text);color:#44566A}
+.bd-fam-d{grid-column:2;grid-row:1/3;display:grid;justify-items:center;gap:4px;color:#0A1F33}
+.bd-tb{width:100%;border-collapse:collapse;font:600 1.0625rem/1.2 var(--f-text);font-variant-numeric:tabular-nums;color:#0A1F33}
+.bd-tb th{font:600 11.5px/1.2 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:#44566A;text-align:left;padding:0 4px 8px 0}
+.bd-tb td{padding:10px 5px 10px 0;border-top:1px solid rgba(3,22,36,.1);white-space:nowrap;letter-spacing:-.012em}
+.bd-tb-3 td:nth-child(2){white-space:normal}
+.bd-tb td:first-child{font:640 1.0625rem/1.2 var(--f-display);color:var(--orange-deep)}
+.bd-tb th:last-child,.bd-tb td:last-child{text-align:right;padding-right:0}
+.bd-grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;font:600 1.0625rem/1.2 var(--f-text);font-variant-numeric:tabular-nums;color:#0A1F33}
+.bd-grid2 li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid rgba(3,22,36,.1)}
+.bd-grid2 li b{font:640 1.0625rem/1.2 var(--f-display);color:var(--orange-deep)}
+.bd-fam-f{font:500 .95rem/1.4 var(--f-text);color:#44566A}
+
+@media (min-width:600px){
+  .bd{--bd-d:min(440px,calc(100vw - 80px))}
+  .bd-also{grid-template-columns:1fr 1fr}
+  .bd-all{grid-template-columns:1fr 1fr}
+  .bd-ussd{min-height:52px;font-size:1.2rem}
+}
+@media (min-width:1000px){
+  .bd{--bd-d:min(560px,42vw,calc(100vh - 230px))}
+  .bd-wrap{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,96px);row-gap:44px;align-items:center}
+  .bd-copy{gap:34px}
+  .bd-tabs{justify-self:start;max-width:470px}
+  .bd-tab{min-height:54px;font-size:1.1rem}
+  .bd-more{grid-column:1/-1;gap:22px}
+  .bd-all{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bd-fam{padding:22px 22px 20px}
+  .bd-step{width:64px;height:64px}
+  .bd-ctrl{grid-template-columns:64px minmax(0,1fr) 64px}
+  .bd-how{font-size:1.15rem}
+  .bd-note{min-height:2.9em;font-size:1.1rem}
+  .bd-halo{inset:-16%}
+  .bd-ussd{min-height:58px;font-size:1.4rem;padding:.45em 1.2em .45em 1em}
+  .bd-ussd svg{width:22px;height:22px}
+  .is-mouse .bd-step:not([disabled]):hover{transform:translateY(-2px)}
+  .is-mouse .bd-tab:hover{color:var(--ink)}
+  .is-mouse .bd-tab[aria-selected="true"]:hover{color:#fff}
+}
+@media (hover:hover) and (min-width:960px){
+  /* a laptop can afford the real thing: the plate blurs the warm light behind it */
+  .bd-plate{background:
+    radial-gradient(120% 90% at 30% 6%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 46%),
+    linear-gradient(155deg,rgba(255,255,255,.58),rgba(255,247,238,.26) 52%,rgba(255,255,255,.44))}
+}
+@media (prefers-reduced-motion:reduce){.bd-fam{animation:none}}
+/* 1206c - his picked type glow (sample 2 "THE 7", judged on full orange) needs orange behind the headline: the cream light over the section's head is turned down, the orange itself is untouched */
+.bd.t-orange{background-image:var(--grain),radial-gradient(760px 600px at 78% 60px,rgba(255,243,220,.06),rgba(255,217,160,.03) 38%,rgba(255,203,0,0) 70%),radial-gradient(860px 720px at -140px 52%,rgba(242,101,41,.34),rgba(242,101,41,0) 68%),radial-gradient(900px 760px at 108% 100%,rgba(242,101,41,.4),rgba(242,101,41,0) 66%),linear-gradient(168deg,#FA9230 0%,#FA8D25 46%,#F26F22 100%)}
+.bd .bd-sky{background:
+    radial-gradient(circle at 50% 46%,rgba(255,255,255,0) 0,rgba(255,255,255,0) min(74vw,548px),rgba(255,255,255,.2) min(74vw,548px),rgba(255,255,255,.2) calc(min(74vw,548px) + 1px),rgba(255,255,255,0) calc(min(74vw,548px) + 1.5px)),
+    radial-gradient(min(60vw,450px) min(60vw,450px) at 92% 18%,rgba(255,203,0,.1),rgba(255,203,0,0)),
+    radial-gradient(min(52vw,380px) min(52vw,380px) at 4% 86%,rgba(233,72,15,.5),rgba(233,72,15,0))}
+.bd .bd-sky::before{opacity:.25}
+
+/* 1207b - his note on 1207a: «this doesn't look premium still - make edges blurry smooth - change the dots (look basic now). Make the white font glow like
+   the title of bundle.» No hard rims anywhere: the plate is a soft annulus of light that feathers into the orange, the lens melts into it, the bead chain
+   and the dotted track are replaced by the particle canvas (.bd-pcv, 32-bundles.js), the price and the allowance line wear THE 7. */
+#bundles .bd-svg{display:none}
+#bundles .bd-pcv{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;aspect-ratio:1;pointer-events:none}
+#bundles .bd-plate{border:0!important;box-shadow:none!important;
+  background:radial-gradient(closest-side,rgba(255,250,240,0) 62%,rgba(255,248,236,.5) 73%,rgba(255,244,228,.34) 84%,rgba(255,236,214,.12) 93%,rgba(255,236,214,0) 100%),
+    radial-gradient(120% 90% at 30% 6%,rgba(255,255,255,.4),rgba(255,255,255,0) 52%)!important;
+  -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
+#bundles .bd-plate::after{display:none}
+#bundles .bd-lens{border:0!important;box-shadow:none!important;
+  background:radial-gradient(110% 80% at 30% 0,rgba(90,160,230,.42),rgba(90,160,230,0) 56%),radial-gradient(90% 60% at 60% 110%,rgba(250,141,37,.4),rgba(250,141,37,0) 70%),linear-gradient(165deg,#0A3C62,#031624 72%)!important;
+  -webkit-mask-image:radial-gradient(closest-side,#000 88%,rgba(0,0,0,.6) 95%,transparent 100%);mask-image:radial-gradient(closest-side,#000 88%,rgba(0,0,0,.6) 95%,transparent 100%)}
+#bundles .bd-gets{font-size:5.4cqw;filter:drop-shadow(0 0 max(.0215em,1px) rgba(255,236,214,.8)) drop-shadow(0 0 max(.054em,3px) rgba(255,206,160,.64))}
+#bundles .bd-gets .bd-ri{background:linear-gradient(180deg,#fff 0%,#fff 38%,#FFE3BC 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+
+/* 1207c - THE Q IS ALL FLYING PARTS (the owner: «mimic [the 5G circle] down on the other bubble, with the orange background colours ... the circle on it
+   is the logo, but it's basic - remove the edges ... the buttons right and left ... maybe remove the circle from them»). The cream band and the glossy
+   tail capsule are gone: the ring, the tail and the handle (the logo's dot-globe as lamps) are drawn by the particle canvas (32-bundles.js). Under the
+   ring only a soft navy shadow, no edge. The < > are bare glowing chevrons with a trail of three dots, a 44 px hit area, no circle. */
+#bundles .bd-tail{display:none}
+#bundles .bd-plate{transform:translate3d(0,3.2%,0);-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(closest-side,rgba(3,22,36,0) 70%,rgba(40,18,8,.13) 80%,rgba(3,22,36,.16) 87%,rgba(3,22,36,.07) 94%,rgba(3,22,36,0) 100%)!important;
+  filter:blur(5px)}
+#bundles .bd-halo{opacity:.82}
+#bundles .bd-bead{background:none;border:0;box-shadow:none}
+#bundles .bd-bead::after{display:none}
+#bundles .bd-pcv{left:-10%;top:-10%;width:120%;height:120%;max-width:none;max-height:none;aspect-ratio:1}
+
+#bundles .bd-ctrl{grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+#bundles .bd-step{position:relative;width:48px;height:48px;min-width:44px;min-height:44px;border-radius:0;background:none;border:0;box-shadow:none;color:#fff;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
+#bundles .bd-step:active{transform:none}
+#bundles .bd-step svg{width:40px;height:24px;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(255,250,236,.95)) drop-shadow(0 0 5px rgba(255,236,200,.7)) drop-shadow(0 2px 4px rgba(3,22,36,.28))}
+#bundles .bd-prev svg{transform:scaleX(-1)}
+#bundles .bd-chev{stroke:#fff}
+#bundles .bd-step circle{fill:#fff}
+#bundles .bd-t1{opacity:.28}#bundles .bd-t2{opacity:.5}#bundles .bd-t3{opacity:.78}
+#bundles .bd-step:not([disabled]) .bd-t1{animation:bd-trail 2.6s ease-in-out infinite}
+#bundles .bd-step:not([disabled]) .bd-t2{animation:bd-trail 2.6s ease-in-out .18s infinite}
+#bundles .bd-step:not([disabled]) .bd-t3{animation:bd-trail 2.6s ease-in-out .36s infinite}
+@keyframes bd-trail{0%,60%,100%{fill:#fff}30%{fill:#FFF3D6;opacity:1}}
+#bundles .bd-next.bd-nudge svg{animation:bd-nudge-n .34s cubic-bezier(.3,0,.2,1)}
+#bundles .bd-prev.bd-nudge svg{animation:bd-nudge-p .34s cubic-bezier(.3,0,.2,1)}
+@keyframes bd-nudge-n{0%{transform:none}40%{transform:translateX(5px)}100%{transform:none}}
+@keyframes bd-nudge-p{0%{transform:scaleX(-1)}40%{transform:scaleX(-1) translateX(5px)}100%{transform:scaleX(-1)}}
+#bundles .bd-step[disabled]{opacity:.32}
+#bundles .bd-step[disabled] svg{filter:drop-shadow(0 1px 3px rgba(3,22,36,.2))}
+@media (min-width:1000px){
+  #bundles .bd-ctrl{grid-template-columns:56px minmax(0,1fr) 56px}
+  #bundles .bd-step{width:56px;height:56px}
+  .is-mouse #bundles .bd-step:not([disabled]):hover{transform:translateX(0)}
+  .is-mouse #bundles .bd-next:not([disabled]):hover svg{transform:translateX(3px)}
+  .is-mouse #bundles .bd-prev:not([disabled]):hover svg{transform:scaleX(-1) translateX(3px)}
+  #bundles .bd-step svg{transition:transform .3s var(--e-out)}
+}
+@media (prefers-reduced-motion:reduce){#bundles .bd-step circle,#bundles .bd-step svg{animation:none!important}}

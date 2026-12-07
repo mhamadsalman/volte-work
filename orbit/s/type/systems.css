@@ -1,0 +1,49 @@
+/* systems.css - SMART FONT samples T1-T4 (2026-12-06). One glow family = "THE 7" (glow-a.css): light inside the letter, razor edge, one tight halo.
+   Roles: .w white · .o orange key word / orange numeral · .n navy headline on orange · .k = the key word (loudest).
+   Grounds: .g-night · .g-orange. A system = the class T1..T4 on any ancestor. To apply a pick: keep SHARED + the picked block.
+   Stops 41% / 89% = the recipe's 38% / 100% remapped over the .14em pad that keeps descenders inside the clipped fill. */
+
+/* ---------- SHARED (every system) ---------- */
+.lit{display:inline-block;padding:.14em .06em;margin:-.14em -.06em;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+/* W - HIS PICK, never changes: white on night, white on orange */
+.g-night .w{background-image:linear-gradient(180deg,#fff 0%,#fff 41%,#BFD6EE 89%)}
+.g-orange .w{background-image:linear-gradient(180deg,#fff 0%,#fff 41%,#FFE3BC 89%)}
+.w{filter:drop-shadow(0 0 .0215em rgba(255,255,255,.8)) drop-shadow(0 0 .054em rgba(255,255,255,.64))}
+/* small white titles (under 30px): same light, the halo one step down so it never fogs small letters */
+.w.q{filter:drop-shadow(0 0 .02em rgba(255,255,255,.55)) drop-shadow(0 0 .05em rgba(255,255,255,.34))}
+/* the arrival sweep: one pass of light over the orange key word (layer 1 of its background), then gone */
+.o.k{background-size:300% 100%,100% 100%;background-position:100% 0,0 0}
+@media (prefers-reduced-motion:no-preference){
+  .in .o.k{animation:tsweep 1.5s cubic-bezier(.3,.1,.2,1) .35s 1 both}
+  @keyframes tsweep{from{background-position:0% 0,0 0}to{background-position:100% 0,0 0}}
+}
+
+/* ---------- T1 · EMBER + DEEP BLUE ----------
+   orange word: white-hot at the head, falling to flame, tight amber halo
+   navy on orange: ink to deep blue inside the letter, a thin cool halo, lower than the white */
+.T1 .o{background-image:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.95) 50%,transparent 56%),linear-gradient(180deg,#FFF1D6 11%,#FFC164 36%,#FA8D25 62%,#F26529 89%);filter:drop-shadow(0 0 .0215em rgba(255,196,120,.8)) drop-shadow(0 0 .054em rgba(250,141,37,.55))}
+.T1 .n{background-image:linear-gradient(180deg,#021E33 0%,#021E33 41%,#0B5C9E 89%);filter:drop-shadow(0 0 .0215em rgba(205,232,255,.5)) drop-shadow(0 0 .054em rgba(255,255,255,.3))}
+
+/* ---------- T2 · MOLTEN RIM + DARK GLASS ----------
+   orange word: molten gradient, a pale rim of light on every top edge, a close flame halo
+   navy on orange: near-black glass, the same rim light on top, a soft warm ground shadow - no halo */
+.T2 .o{background-image:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.95) 50%,transparent 56%),linear-gradient(180deg,#FFB54A 11%,#FA8D25 50%,#E8541C 89%);filter:drop-shadow(0 -.022em 0 #FFF0D2) drop-shadow(0 0 .04em rgba(242,101,41,.7))}
+.T2 .n{background-image:linear-gradient(180deg,#000810 0%,#021626 60%,#04233E 89%);filter:drop-shadow(0 -.022em 0 rgba(255,244,224,.96)) drop-shadow(0 .035em .035em rgba(122,40,0,.42))}
+
+/* ---------- T3 · ONE HALO ----------
+   orange word: flame fill with EXACTLY the white halo of bundle / 7 (the literal same glow)
+   navy on orange: solid navy, no light at all - only the key word and the numeral are lit; a little air in the tracking */
+.T3 .o{background-image:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.95) 50%,transparent 56%),linear-gradient(180deg,#FFA53A 11%,#FA8D25 50%,#F26529 89%);filter:drop-shadow(0 0 .0215em rgba(255,255,255,.8)) drop-shadow(0 0 .054em rgba(255,255,255,.64))}
+.T3 .n{background-image:linear-gradient(#053961,#053961);filter:none}
+.T3 .hd{letter-spacing:-.028em}
+.T3 .hd .n{font-weight:600}
+
+/* ---------- T4 · BLACK-AND-BLUE + NEW TYPE STYLE ----------
+   orange word: sun to flame, tight amber halo
+   navy on orange: black at the head to bright blue at the foot, the white halo at half strength
+   type style: the lead-in line light and small, the key word heavy and big (Bricolage weight axis only) */
+.T4 .o{background-image:linear-gradient(100deg,transparent 44%,rgba(255,255,255,.95) 50%,transparent 56%),linear-gradient(180deg,#FFDC5A 11%,#FFA51F 40%,#FF8500 62%,#F26529 89%);filter:drop-shadow(0 0 .0215em rgba(255,203,0,.6)) drop-shadow(0 0 .054em rgba(255,133,0,.55))}
+.T4 .n{background-image:linear-gradient(180deg,#00060C 0%,#00060C 38%,#1272C4 89%);filter:drop-shadow(0 0 .0215em rgba(255,255,255,.45)) drop-shadow(0 0 .054em rgba(255,255,255,.28))}
+.T4 .hd{line-height:.86}
+.T4 .hd .ln:not(.k){font-weight:500;font-size:.6em;letter-spacing:-.012em}
+.T4 .hd .ln.k{font-weight:800;font-size:1.1em;letter-spacing:-.036em}

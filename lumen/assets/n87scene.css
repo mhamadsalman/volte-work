@@ -1,0 +1,42 @@
+/* THE 87 SCENE (2026-12-04) - the 87 campaign photo split into layers: city, glow, neon 87, badge, the crew, the caption.
+   On scroll the 87 rises from behind the crew and switches on like a neon sign; the badge pops; the caption slides in.
+   Transforms/opacity only. Without JS (or reduced motion) it stands in its final pose. */
+.n87s{position:relative;overflow:hidden;container-type:inline-size;background:#a01f7f;isolation:isolate;contain:paint}
+.n87s>*{position:absolute;margin:0;max-width:none}
+/* #n87s scope: site.css's .frame img / .n87-banner img (width/height 100%, object-fit) must not reach the layers */
+#n87s img{display:block;height:auto;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#n87s .n87s-bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:62% 70%}
+#n87s .n87s-num{left:15.06%;top:18.4%;width:35.5%;aspect-ratio:568/367}
+.n87s-float{position:absolute;inset:0}
+#n87s .n87s-glow{position:absolute;left:-10.56%;top:-16.35%;width:121.1%;height:132.7%}
+#n87s .n87s-off,#n87s .n87s-on{position:absolute;inset:0;width:100%;height:100%}
+.n87s-burst{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,150,236,.75),rgba(255,60,200,.25) 45%,transparent 70%);opacity:0;transform:scale(.2)}
+#n87s .n87s-badge{left:50%;top:17.47%;width:30%;transform-origin:20% 90%}
+#n87s .n87s-people{left:38.69%;top:38.4%;width:48.81%}
+#n87s .n87s-cap{left:10.5%;top:67.33%;width:38%;min-height:14%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+  padding:.5cqw 1.6cqw;border-radius:.9cqw;background:#0e3c72;color:#fff;font-weight:800;line-height:1.12;letter-spacing:-.01em;
+  font-size:2.6cqw;box-shadow:0 .6cqw 2cqw rgba(30,0,40,.25)}
+.n87s-cap span{font-weight:500;font-size:.72em;opacity:.95;margin-top:.25em;text-wrap:balance}
+/* states */
+#n87s.n87s-js .n87s-on,#n87s.n87s-js .n87s-glow{opacity:0}
+.n87s.lit .n87s-on{animation:n87on 1.15s linear both}
+.n87s.lit .n87s-glow{animation:n87on 1.15s linear both,n87pulse 3.2s 1.2s ease-in-out infinite}
+.n87s.lit .n87s-burst{animation:n87burst 1s cubic-bezier(.2,.7,.2,1) .28s both}
+.n87s.lit .n87s-float{animation:n87float 5s 1.3s ease-in-out infinite}
+@keyframes n87on{0%{opacity:0}6%{opacity:1}10%{opacity:.15}17%{opacity:1}21%{opacity:.35}27%{opacity:1}100%{opacity:1}}
+@keyframes n87pulse{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes n87burst{0%{opacity:0;transform:scale(.25)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes n87float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.2%,0)}}
+.n87s-js .n87s-bg,.n87s-js .n87s-num,.n87s-js .n87s-badge,.n87s-js .n87s-people,.n87s-js .n87s-cap{will-change:transform,opacity}
+/* phone: a tall poster - the 87 on top, the badge bridging, the crew below, the caption over the first man's legs */
+@media (max-width:959px){
+  .numbers-photo .frame.n87s{aspect-ratio:4/5}
+  #n87s .n87s-bg{object-position:74% 50%}
+  #n87s .n87s-num{left:8%;top:4.5%;width:80%}
+  #n87s .n87s-badge{left:34.25%;top:41.5%;width:44%}
+  #n87s .n87s-people{left:-1%;top:50%;width:110%}
+  #n87s .n87s-cap{left:3%;top:71.5%;width:68%;min-height:15%;font-size:4.4cqw;padding:1.4cqw 3.2cqw;border-radius:2.2cqw}
+  #n87s .n87s-cap span{font-size:.76em;text-wrap:balance}
+}
+@media (prefers-reduced-motion:reduce){.n87s *{animation:none!important}.n87s .n87s-on,.n87s .n87s-glow{opacity:1!important}}

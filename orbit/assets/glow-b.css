@@ -1,0 +1,17 @@
+/* glow-b.css - TYPE GLOW, VERSION B = THE BETTER VERSION (ours). The light is INSIDE the letters and a controlled bloom sits around them:
+   - a light title is a top-lit fill (white falling to a warm cream at its foot, as if the orange world lit it from below);
+   - around it one crisp inner halo (sigma .012 em) and one soft warm bloom, tuned per size: the hero carries the most (.10 em), a section
+     title less (.075 em), a small title the least (.055 em). No layer is opaque: premium, never neon;
+   - an orange key word is the light source: its white-hot heart (base.css) plus an orange bloom of its own;
+   - big numerals on dark take a small warm bloom; on paper an orange word gets a soft underglow, ink titles stay clean.
+   .tg / .tg-o / .tg-n / .tg-od are marked by core.js at ready (the hero's own lines are named here). Blooms are filter:drop-shadow on still text
+   (painted once), so a gradient fill is never painted over. */
+.hero-title .hero-w2,.hero-83-t .hero-l2,.tg{background:linear-gradient(180deg,#fff 0%,#fff 42%,#FFE3BC 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.hero-title,.hero-83-t{text-shadow:none;filter:drop-shadow(0 0 .012em rgba(255,244,224,.75)) drop-shadow(0 .02em .1em rgba(250,150,60,.34))}
+.tg{filter:drop-shadow(0 0 .012em rgba(255,244,224,.7)) drop-shadow(0 .02em .075em rgba(250,150,60,.28))}
+.h2.tg{filter:drop-shadow(0 0 .012em rgba(255,244,224,.65)) drop-shadow(0 .02em .055em rgba(250,150,60,.22))}
+.hero-title .o,.hero-83-t .o,.ftr-slogan span,.o.tg-o{text-shadow:none;filter:drop-shadow(0 0 .09em rgba(250,141,37,.42))}
+.ftr-slogan{text-shadow:none;filter:drop-shadow(0 0 .012em rgba(255,244,224,.7)) drop-shadow(0 .02em .075em rgba(250,150,60,.28))}
+.tg-n{text-shadow:none;filter:drop-shadow(0 0 .012em rgba(255,236,205,.6)) drop-shadow(0 .02em .06em rgba(250,141,37,.34))}
+.o.tg-od{text-shadow:none;filter:drop-shadow(0 .03em .07em rgba(250,141,37,.3))}
+.t-orange .o{text-shadow:0 0 .03em rgba(255,255,255,.7),0 .02em .1em rgba(255,236,205,.6)}
