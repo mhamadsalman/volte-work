@@ -1,4 +1,4 @@
-
+<!DOCTYPE html><html lang="en"><head>
 <meta name="robots" content="noindex, nofollow"><script>window.__err=0;window.__errs=[];addEventListener("error",function(e){if(e&&e.message){window.__err++;window.__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)}});(function(){var R=JSON.parse(atob("W1siUUNFTEwgXHUwMGI3IFRIRSBHQU1CSUF8UUNFTExcXHMqXHUwMGI3XFxzKlRIRSBHQU1CSUEiLCAiT1JCSVQgXHUwMGI3IDVHIE5FVFdPUksiXSwgWyJPbmUgR2FtYmlhbiBuZXR3b3JrIiwgIk9uZSBuZXR3b3JrIl0sIFsiUU1vbmV5IiwgIk9yYml0IFBheSJdLCBbIk5ldyA4MyBudW1iZXJzIiwgIk5ldyBudW1iZXJzIl0sIFsiUUNFTEx8UUNlbGx8UWNlbGwiLCAiT3JiaXQiXSwgWyJeXFxzKlRIRSBHQU1CSUFcXHMqJCIsICI1RyBORVRXT1JLIl0sIFsiXlxccyo4M1xccyokIiwgIk5ldyJdLCBbIktNQyw/XFxzKiIsICIiXSwgWyJDYWxsIFxcKz9cXHM/MjIwW1xcZFxcc10rIiwgIkNhbGwgdGhlIDI0LWhvdXIgbGluZSJdLCBbIlxcKz9cXHM/MjIwW1xcc1xcZF17Nix9IiwgIiJdLCBbIlxcYkRcXHM/KFtcXGQsXXszLH0pIiwgIlBSSUNFIl0sIFsiS2FpcmFiYSBBdmVudWUsP1xccyoiLCAiIl0sIFsiU2VycmVrdW5kYXxCcnVmdXR8QnJ1c3ViaXxLb2xvbGl8QmFrYXV8QmFuanVsfEZhcmFmZW5uaXxCYXNzZSIsICIiXSwgWyJTZW5lZ2FtYmlhIiwgInRoZSBjb2FzdCJdLCBbIlRoZSBHYW1iaWEnc3xUSEUgR0FNQklBJ1MiLCAidGhlIGNvdW50cnkncyJdLCBbIig/Om9mIHxpbiB8YWNyb3NzICk/W1R0XWhlIEdhbWJpYSIsICIiXSwgWyJHYW1iaWFuICIsICIiXSwgWyJHYW1iaWEiLCAiIl0sIFsiR0FNQklBIiwgIiJdLCBbIkFmcmljYSIsICIiXSwgWyJcXHMrYXQgRW1lcmdlbmN5LD9cXHMqOiIsICI6Il0sIFsiXFxzKlx1MDBiN1xccyokIiwgIiJdXQ==")),B="Orbit",L="text";
 function sw(s){for(var i=0;i<R.length;i++){var re=new RegExp(R[i][0],'g');s=s.replace(re,R[i][1]==='PRICE'?function(m,n){return '$'+Math.max(9,Math.round(parseInt(n.replace(/,/g,''))/60))}:R[i][1])}return s}
 function run(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;var v=n.nodeValue,s=sw(v);if(s!==v)n.nodeValue=s}
@@ -11,22 +11,19 @@ if(L==='hide'){e.style.visibility='hidden';e.style.width='0';e.style.marginRight
 sp.style.cssText='font:700 '+Math.round(Math.max(18,Math.min(30,r.height*.8)))+'px/1 system-ui,sans-serif;letter-spacing:-.03em;color:'+getComputedStyle(e.parentNode).color+';display:inline-block';e.replaceWith(sp)}}}}
 document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);var k=0,t=setInterval(function(){run();if(++k>20)clearInterval(t)},300);
 var q=0;new MutationObserver(function(){if(!q){q=1;setTimeout(function(){q=0;run()},400)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-document.title=B;})();</script><!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Orbit - the title glow on blue</title>
-<style>
-@font-face{font-family:"B";src:url(../../assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
-body{margin:0;background:#101014;font-family:"B",sans-serif}
-.lab{font:600 14px system-ui;color:#fff;padding:16px 16px 8px;letter-spacing:.02em}.lab b{color:#FFC98A;font-size:18px}
-.g{padding:22px 18px 26px}.bl{background:radial-gradient(120% 90% at 30% 0,#12416b 0,#0a2c4c 45%,#061d33 100%)}
-.t{font-weight:680;letter-spacing:-.042em;line-height:1;font-size:40px;margin:0 0 12px}.t.num{font-size:62px;margin:0}
-.t span{background:linear-gradient(180deg,#FFFBF4 0%,#FFF6EA 38%,#FFE2BA 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.n1 span{filter:blur(.02em) drop-shadow(0 0 .04em rgba(255,222,180,.85)) drop-shadow(0 0 .12em rgba(248,165,80,.45)) drop-shadow(0 0 .3em rgba(248,150,50,.2))}
-.n2 span{filter:blur(.025em) drop-shadow(0 0 .03em rgba(255,236,210,.9)) drop-shadow(0 0 .09em rgba(255,214,160,.55)) drop-shadow(0 0 .2em rgba(250,175,95,.25))}
-.n3 span{filter:blur(.012em) drop-shadow(0 0 .04em rgba(255,222,180,.8)) drop-shadow(0 0 .12em rgba(248,165,80,.4)) drop-shadow(0 0 .3em rgba(248,150,50,.18))}
-.n0 span{background:linear-gradient(180deg,#fff 0%,#fff 38%,#FFE3BC 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 max(.0215em,1px) rgba(255,236,214,.8)) drop-shadow(0 0 max(.054em,3px) rgba(255,206,160,.64))}
-img{display:block;width:100%}
-</style>
-<div class=lab><b>YOUR PICTURE</b> - orange stays exactly like this</div><img src=target.png>
-<div class=lab><b>1</b> - cream letter, soft edge, warm glow</div><div class="g bl n1"><p class=t><span>We innovate.</span><br><span>Others follow.</span></p><p class="t num"><span>$200</span></p></div>
-<div class=lab><b>2</b> - same, a little brighter glow</div><div class="g bl n2"><p class=t><span>We innovate.</span><br><span>Others follow.</span></p><p class="t num"><span>$200</span></p></div>
-<div class=lab><b>2</b> - same as 1, sharper letter</div><div class="g bl n3"><p class=t><span>We innovate.</span><br><span>Others follow.</span></p><p class="t num"><span>$200</span></p></div>
-<div class=lab><b>NOW</b> - what the site has (the rim you hate)</div><div class="g bl n0"><p class=t><span>We innovate.</span><br><span>Others follow.</span></p><p class="t num"><span>$200</span></p></div>
+document.title=B;})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Orbit - the glow on blue</title>
+<link rel="stylesheet" href="../../assets/base.css"><link rel="stylesheet" href="../../assets/glow-a.css">
+<style>@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url(../../assets/fonts/bricolage.woff2) format("woff2")}
+body{margin:0;background:#101014}.b{padding:18px 22px}.orange{background:linear-gradient(160deg,#FA8D25,#F26529)}
+.night{background:radial-gradient(120% 90% at 30% 0,#12416b 0,#0a2c4c 45%,#061d33 100%)}
+.lab{font:600 13px system-ui;color:#fff;padding:10px 16px 4px}.b .h1{margin:0}
+.x .tgw{filter:var(--f)!important}
+.c1x{--f:drop-shadow(0 0 .025em rgba(255,246,232,.95)) drop-shadow(0 0 .07em rgba(255,214,168,.85)) drop-shadow(0 0 .16em rgba(250,170,100,.45))}
+.c2{--f:drop-shadow(0 0 .03em rgba(255,250,240,1)) drop-shadow(0 0 .09em rgba(255,222,180,.9)) drop-shadow(0 0 .2em rgba(252,180,110,.55))}
+.c3{--f:drop-shadow(0 0 .03em rgba(255,252,246,1)) drop-shadow(0 0 .09em rgba(255,236,220,.88)) drop-shadow(0 0 .2em rgba(255,200,150,.5))}
+</style></head><body>
+<div class="lab">YOUR GLOW - orange (stays)</div><div class="b orange t-orange"><h2 class="h1 tg"><span class="tgw">Turn the Q.</span><br><span class="tgw">Pick your bundle.</span></h2><p class="h1 tg" style="margin:.35em 0 0;font-size:3.2rem"><span class="tgw">$200</span></p></div>
+<div class="lab">A - the same glow on blue, warm</div><div class="b night x c2"><h2 class="h1 tg"><span class="tgw">Turn the Q.</span><br><span class="tgw">Pick your bundle.</span></h2><p class="h1 tg" style="margin:.35em 0 0;font-size:3.2rem"><span class="tgw">$200</span></p></div>
+<div class="lab">B - the same glow on blue, white like the orange</div><div class="b night x c3"><h2 class="h1 tg"><span class="tgw">Turn the Q.</span><br><span class="tgw">Pick your bundle.</span></h2><p class="h1 tg" style="margin:.35em 0 0;font-size:3.2rem"><span class="tgw">$200</span></p></div>
+<div class="lab">NOW - what the site has</div><div class="b night"><h2 class="h1 tg"><span class="tgw">Turn the Q.</span><br><span class="tgw">Pick your bundle.</span></h2><p class="h1 tg" style="margin:.35em 0 0;font-size:3.2rem"><span class="tgw">$200</span></p></div>
+</body></html>

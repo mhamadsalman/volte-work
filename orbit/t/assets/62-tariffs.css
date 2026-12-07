@@ -1,0 +1,118 @@
+/* 62-tariffs.css - the real pre-paid and post-paid rates (prefix tf-). One composition per screen:
+   1 the caller (Orbit's own picture in the Q's circle, a ring of dots turning round it) and the four rates as numerals on one pane of glass ·
+   2 one day painted as light (night, dawn, noon, dusk, night) with every cheaper window on the same scale. Nothing scrolls sideways. */
+.tf{overflow:hidden;overflow:clip}
+.tf [data-rv].rv-in{clip-path:none}
+.tf-wrap{display:grid;gap:22px}
+.tf-side{display:grid;gap:22px;justify-items:start;min-width:0}
+.tf-head{margin-bottom:0}
+.tf-src{font-size:1rem;line-height:1.45;color:var(--text-soft)}
+.tf-src a{font-weight:640;color:var(--text);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 2px}
+/* the switch */
+.tf-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:360px;padding:5px;border-radius:var(--r-pill);background:linear-gradient(180deg,#EEF2F6,#F7F9FB);box-shadow:inset 0 1px 2px rgba(3,22,36,.12),inset 0 0 0 1px rgba(3,22,36,.06);--tf-i:0}
+.tf-switch-thumb{position:absolute;left:5px;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:var(--r-pill);background:var(--lit);box-shadow:var(--lit-glow);transform:translate3d(calc(var(--tf-i) * 100%),0,0);transition:transform .55s var(--e-out)}
+.tf-tab{position:relative;z-index:1;min-height:50px;border-radius:var(--r-pill);font:600 1.0625rem/1 var(--f-text);color:var(--text-soft);transition:color .3s}
+.tf-tab[aria-selected="true"]{color:var(--ink)}
+
+/* ---- the caller ---- */
+.tf-call{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%}
+.tf-key{font-size:1.0625rem;line-height:1.42;color:var(--text-soft);text-wrap:pretty}
+.tf-key b{color:var(--text);font-weight:640}
+.tf-shot{position:relative;width:212px;height:212px;margin:0 -12px 0 0}
+.tf-ring{position:absolute;inset:0;border-radius:50%;border:3px dotted rgba(242,101,41,.7)}   /* it turns only where it has room to (the laptop layout) */
+.tf-shot::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(250,141,37,.3),rgba(250,141,37,.1) 62%,rgba(250,141,37,0) 100%);pointer-events:none}
+.tf-disc{position:absolute;inset:11px;border-radius:50%;overflow:hidden;background:#053961;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 30px 44px -22px rgba(110,40,0,.7)}
+.tf-disc img{position:absolute;left:0;top:-6%;width:100%;height:118%;object-fit:cover;object-position:50% 0;will-change:transform}
+.tf-disc::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -30px 50px -20px rgba(2,30,51,.6)}
+
+/* one panel at a time; the switch sits above them, so nothing the thumb is on moves when the height changes */
+.tf-panels{min-width:0;position:relative;margin-top:-64px}
+.tf-panel{display:none;min-width:0}
+.tf-panel.tf-on{display:grid;gap:22px;animation:tf-in .6s var(--e-out) both}
+@keyframes tf-in{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.is-still .tf-panel.tf-on{animation:none}
+.tf-pane{position:relative;padding:20px 20px 18px;border-radius:28px;min-width:0}
+/* glass over a picture needs body: a touch more white than the site's pane, the same rim and shadow */
+.tf .tf-pane.glass{background:linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.1) 51%,rgba(255,255,255,0) 60%),radial-gradient(circle,rgba(3,22,36,.05) 0 .8px,rgba(3,22,36,0) 1.3px) 0 0/13px 13px,linear-gradient(172deg,rgba(255,255,255,.93),rgba(255,250,243,.86) 52%,rgba(255,252,247,.92))}
+
+/* ---- pre-paid: the four rates, numerals as objects ---- */
+.tf-rates{display:grid;gap:0}
+.tf-rate{padding:6px 0 14px}
+.tf-rate+.tf-rate{padding-top:18px;background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.tf-rate-h{display:flex;align-items:center;gap:9px;font:640 1.12rem/1 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+.tf-rate-h svg{color:var(--orange-deep)}
+.tf-rate dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.tf-rate dl div{display:grid;gap:6px}
+.tf-rate dt{font:600 var(--fs-eyebrow)/1 var(--f-text);letter-spacing:.2em;text-transform:uppercase;color:var(--text-soft)}
+.tf-rate dd{margin:0;font-size:clamp(3rem,15.4vw,4.2rem);letter-spacing:-.05em;color:var(--ink)}
+.tf-rate dd small{font-size:.34em;vertical-align:1.35em;margin-right:.1em;color:var(--orange-deep);opacity:1}
+.tf-rate-sms dd{color:var(--navy)}
+
+/* ---- the hours that cost less: one day as light ---- */
+.tf-sub{margin-bottom:14px}
+.tf-sky{position:relative;height:54px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(3,22,36,.1),0 14px 22px -14px rgba(3,22,36,.5);background:
+  radial-gradient(circle,rgba(255,255,255,.85) 0 .9px,transparent 1.4px) 3% 30%/31px 23px,
+  linear-gradient(90deg,#021E33 0%,#04304F 15%,#0B4F86 21%,#F26529 25.5%,#FFC27A 30%,#DCEBF7 39%,#F3F9FD 50%,#DCEBF7 61%,#FFC27A 70%,#F26529 74.5%,#0B4F86 79%,#04304F 85%,#021E33 100%)}
+.tf-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,30,51,0) 0,rgba(2,30,51,0) 21%,#F3F9FD 30%,#F3F9FD 70%,rgba(2,30,51,0) 79%);mix-blend-mode:lighten;opacity:.0}
+.tf-sun{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFE9B0 45%,#FFC14A 100%);box-shadow:0 0 0 5px rgba(255,203,0,.22),0 0 22px 6px rgba(255,190,70,.6)}
+.tf-scale{display:flex;justify-content:space-between;margin:7px 0 4px;font:600 .74rem/1 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft)}
+.tf-hours{display:grid}
+.tf-hour{display:grid;gap:8px;padding:15px 0 14px;background:radial-gradient(circle,rgba(3,22,36,.42) 0 1px,transparent 1.5px) 0 0/9px 3px repeat-x}
+.tf-hour-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tf-hour-t b{font:640 1.18rem/1.1 var(--f-display);letter-spacing:-.02em;color:var(--text)}
+.tf-hour-t span{font-size:1.18rem;line-height:1;color:var(--orange-deep);white-space:nowrap}
+.tf-day{position:relative;height:8px;border-radius:4px;background:rgba(3,22,36,.08)}
+.tf-day i{position:absolute;top:0;bottom:0;left:calc(var(--tf-a) / 24 * 100%);width:calc((var(--tf-b) - var(--tf-a)) / 24 * 100%);border-radius:4px;background:linear-gradient(90deg,#F26529,#FA8D25 55%,#FFCB00);box-shadow:0 0 10px rgba(250,141,37,.55);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--e-out) .15s}
+.tf-seen .tf-day i{transform:none}
+.tf-hour:nth-child(2) .tf-day i{transition-delay:.25s}.tf-hour:nth-child(3) .tf-day i{transition-delay:.35s}.tf-hour:nth-child(4) .tf-day i{transition-delay:.45s}
+.tf-hour-p{font-size:1.0625rem;line-height:1.4;color:var(--text-soft)}
+.tf-hour-p strong{color:var(--text);font-weight:640}
+
+/* ---- post-paid: three plans side by side, rows stack down ---- */
+.tf-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font:600 1.0625rem/1.2 var(--f-text);font-variant-numeric:tabular-nums}
+.tf-table th:first-child{width:33%}
+.tf-table thead th{vertical-align:bottom;padding:0 4px 12px;font:640 1.0625rem/1.1 var(--f-display);letter-spacing:-.01em;text-align:center}
+.tf-table thead th:last-child{color:var(--orange-deep)}
+.tf-table tbody th{text-align:left;font:600 1.0625rem/1.2 var(--f-text);color:var(--text-soft);padding:11px 4px 11px 0;border-top:1px solid var(--line);white-space:nowrap}
+.tf-table td{text-align:center;padding:11px 1px;border-top:1px solid var(--line);font-weight:600;color:var(--text)}
+.tf-table td:last-child{background:rgba(250,141,37,.09)}
+.tf-table thead th:last-child{background:rgba(250,141,37,.09);border-radius:16px 16px 0 0;padding-top:14px}
+.tf-table tbody tr:last-child td:last-child{border-radius:0 0 16px 16px}
+.tf-row-month td{padding:12px 0}
+.tf-row-month .price{font-size:clamp(1.45rem,6.2vw,2.4rem);color:var(--text);letter-spacing:-.04em}
+.tf-row-month .price small{color:var(--orange-deep);opacity:1}
+.tf-table .tf-row-g th{padding:15px 0 2px;border-top:1px solid var(--line);font:650 .8rem/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep)}
+.tf-table .tf-row-g td{padding:0;border-top:1px solid var(--line)}
+.tf-row-g + tr th,.tf-row-g + tr td{border-top:0}
+.tf-free{display:inline-block;padding:.28em .6em;border-radius:999px;background:var(--lit);color:var(--ink);font:650 1rem/1 var(--f-text);letter-spacing:.04em}
+.tf-no{color:rgba(3,22,36,.35)}
+.tf-note{margin-top:14px;font-size:1.0625rem;line-height:1.42;color:var(--text-soft)}
+.tf-note b{color:var(--text);font-weight:640}
+#tf-post .tf-pane{padding:22px 14px 18px}
+
+@media (min-width:560px) and (max-width:999px){
+  .tf-shot{width:300px;height:300px;margin-right:0}
+  .tf-panels{margin-top:-60px}
+}
+@media (min-width:1000px){
+  .tf-wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:28px 72px;align-items:start}
+  .tf-side{gap:30px}
+  .tf-call{grid-template-columns:1fr;gap:26px;margin-top:10px}
+  .tf-key{max-width:22em;order:2}
+  .tf-shot{width:min(100%,380px);height:auto;aspect-ratio:1;margin:0 0 0 40px}
+  .tf-ring{animation:dl-turn 70s linear infinite}
+  .tf-panels{grid-column:2;grid-row:1/3;margin-top:0}
+  .tf-src{grid-column:1;grid-row:2;max-width:26em}
+  .tf-tab{min-height:56px;font-size:1.1rem}
+  .tf-pane{padding:30px 34px 26px}
+  #tf-post .tf-pane{padding:30px 30px 26px}
+  .tf-rates{grid-template-columns:1fr 1fr;column-gap:40px}
+  .tf-rate+.tf-rate{padding-top:6px;background:none}
+  .tf-rate dd{font-size:clamp(2.8rem,3.9vw,3.5rem)}
+  .tf-sky{height:64px}
+  .tf-hours{grid-template-columns:1fr 1fr;column-gap:40px}
+  .tf-table thead th{font-size:1.35rem;padding-bottom:16px}
+  .tf-table tbody th,.tf-table td{padding-top:14px;padding-bottom:14px;font-size:1.12rem}
+  .tf-row-month .price{font-size:3rem}
+}
+@media (prefers-reduced-motion:reduce){.tf-panel.tf-on{animation:none}.tf-ring{animation:none}.tf-disc img{transform:none!important}}

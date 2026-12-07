@@ -1,6 +1,6 @@
 /* 70-shops.css - SHOPS AND COVERAGE: The coast as a line map that draws itself, Orbit's 24 Customer Care centres as orange dots.
    Prefix sh-. Two maps from one source (Natural Earth): the whole country (a ribbon on a phone, a panorama on a laptop) and
-   Harbor & the Kombos, large. The lines draw by stroke-dashoffset once the map is on screen (.sh-go, a CSS transition, not scrubbed). */
+   Harbor & the Bay towns, large. The lines draw by stroke-dashoffset once the map is on screen (.sh-go, a CSS transition, not scrubbed). */
 .sh{overflow:hidden;overflow:clip}
 .sh-head{margin-bottom:clamp(22px,4vw,44px)}
 .sh-head .h1{max-width:13em}

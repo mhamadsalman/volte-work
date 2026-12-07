@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html><html lang="en"><head>
 <meta name="robots" content="noindex, nofollow"><script>window.__err=0;window.__errs=[];addEventListener("error",function(e){if(e&&e.message){window.__err++;window.__errs.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)}});(function(){var R=JSON.parse(atob("W1siUUNFTEwgXHUwMGI3IFRIRSBHQU1CSUF8UUNFTExcXHMqXHUwMGI3XFxzKlRIRSBHQU1CSUEiLCAiT1JCSVQgXHUwMGI3IDVHIE5FVFdPUksiXSwgWyJPbmUgR2FtYmlhbiBuZXR3b3JrIiwgIk9uZSBuZXR3b3JrIl0sIFsiUU1vbmV5IiwgIk9yYml0IFBheSJdLCBbIk5ldyA4MyBudW1iZXJzIiwgIk5ldyBudW1iZXJzIl0sIFsiUUNFTEx8UUNlbGx8UWNlbGwiLCAiT3JiaXQiXSwgWyJeXFxzKlRIRSBHQU1CSUFcXHMqJCIsICI1RyBORVRXT1JLIl0sIFsiXlxccyo4M1xccyokIiwgIk5ldyJdLCBbIktNQyw/XFxzKiIsICIiXSwgWyJDYWxsIFxcKz9cXHM/MjIwW1xcZFxcc10rIiwgIkNhbGwgdGhlIDI0LWhvdXIgbGluZSJdLCBbIlxcKz9cXHM/MjIwW1xcc1xcZF17Nix9IiwgIiJdLCBbIlxcYkRcXHM/KFtcXGQsXXszLH0pIiwgIlBSSUNFIl0sIFsiS2FpcmFiYSBBdmVudWUsP1xccyoiLCAiIl0sIFsiU2VycmVrdW5kYXxCcnVmdXR8QnJ1c3ViaXxLb2xvbGl8QmFrYXV8QmFuanVsfEZhcmFmZW5uaXxCYXNzZSIsICIiXSwgWyJTZW5lZ2FtYmlhIiwgInRoZSBjb2FzdCJdLCBbIlRoZSBHYW1iaWEnc3xUSEUgR0FNQklBJ1MiLCAidGhlIGNvdW50cnkncyJdLCBbIig/Om9mIHxpbiB8YWNyb3NzICk/W1R0XWhlIEdhbWJpYSIsICIiXSwgWyJHYW1iaWFuICIsICIiXSwgWyJHYW1iaWEiLCAiIl0sIFsiR0FNQklBIiwgIiJdLCBbIkFmcmljYSIsICIiXSwgWyJcXHMrYXQgRW1lcmdlbmN5LD9cXHMqOiIsICI6Il0sIFsiXFxzKlx1MDBiN1xccyokIiwgIiJdXQ==")),B="Orbit",L="text";
 function sw(s){for(var i=0;i<R.length;i++){var re=new RegExp(R[i][0],'g');s=s.replace(re,R[i][1]==='PRICE'?function(m,n){return '$'+Math.max(9,Math.round(parseInt(n.replace(/,/g,''))/60))}:R[i][1])}return s}
 function run(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;var v=n.nodeValue,s=sw(v);if(s!==v)n.nodeValue=s}
@@ -13,95 +11,63 @@ if(L==='hide'){e.style.visibility='hidden';e.style.width='0';e.style.marginRight
 sp.style.cssText='font:700 '+Math.round(Math.max(18,Math.min(30,r.height*.8)))+'px/1 system-ui,sans-serif;letter-spacing:-.03em;color:'+getComputedStyle(e.parentNode).color+';display:inline-block';e.replaceWith(sp)}}}}
 document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);var k=0,t=setInterval(function(){run();if(++k>20)clearInterval(t)},300);
 var q=0;new MutationObserver(function(){if(!q){q=1;setTimeout(function(){q=0;run()},400)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-document.title=B;})();</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Type samples</title>
+document.title=B;})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit - 5 new fonts</title>
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:block;src:url(bricolage.woff2) format("woff2")}
-@font-face{font-family:"Figtree";font-style:normal;font-weight:400 800;font-display:block;src:url(figtree.woff2) format("woff2")}
+@font-face{font-family:"Clash Display";src:url(f/clash-display-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(f/satoshi-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(f/satoshi-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cabinet Grotesk";src:url(f/cabinet-grotesk-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(f/unbounded-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
-html{background:#010F1B}
-body{margin:0 auto;max-width:480px;font-family:"Figtree","Segoe UI",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h2,h3,p{margin:0}
-.top{padding:18px 20px 16px;font:600 15px/1.2 "Figtree",sans-serif;letter-spacing:.02em;color:#9DB6CC}
-.top b{color:#fff;font-weight:700;margin-left:.35em}
-.sys{border-top:1px solid rgba(255,255,255,.14)}
-.code{display:flex;align-items:center;padding:16px 20px;background:#010F1B}
-.code b{font:700 44px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:#021E33;background:#FFCB00;border-radius:14px;padding:8px 16px 10px}
-.sc{position:relative;padding:34px 22px 36px;overflow:hidden}
-.g-night{background:radial-gradient(120% 90% at 85% 0%,#07406C 0%,#053961 28%,#021E33 72%)}
-.g-night+.g-night{border-top:1px solid rgba(255,255,255,.07)}
-.g-orange{background:linear-gradient(160deg,#FA8D25 0%,#F26529 100%)}
-.eb{font:600 11.5px/1.2 "Figtree",sans-serif;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:.7em;margin-bottom:16px}
-.eb::before{content:"";width:.62em;height:.62em;border-radius:50%;background:currentColor;box-shadow:0 0 0 .3em color-mix(in srgb,currentColor 16%,transparent),0 0 .9em color-mix(in srgb,currentColor 55%,transparent)}
-.g-night .eb{color:#FA8D25}.g-orange .eb{color:#031624}
-.hd{font-family:"Bricolage Grotesque",sans-serif;font-weight:680;font-size:50px;line-height:.98;letter-spacing:-.036em;white-space:nowrap}
-.hd .ln{display:inline-block}
-.bd{font:400 16px/1.5 "Figtree",sans-serif;margin-top:16px;max-width:30ch}
-.g-night .bd{color:#B9CCDD}.g-orange .bd{color:#3A1A06}
-.row{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
-.seven{display:flex;align-items:baseline;gap:6px;font-family:"Bricolage Grotesque",sans-serif}
-.seven .num{font-weight:680;font-size:132px;line-height:.8;letter-spacing:-.04em}
-.seven i,.pr2 i,.cap{font:600 11px/1 "Figtree",sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase}
-.seven i{color:#3A1A06}
-.dialsc{padding-top:30px}
-.dial{position:relative;width:286px;height:286px;margin:0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#0A4572 0%,#042B4A 55%,#021A2D 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 50px -20px rgba(0,0,0,.7)}
-.dial::before{content:"";position:absolute;inset:12px;border-radius:50%;border:3px dotted rgba(255,203,0,.55)}
-.cap{color:#9DB6CC}
-.price{font-family:"Bricolage Grotesque",sans-serif;font-weight:680;font-size:74px;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums lining-nums;display:inline-flex;align-items:flex-start;white-space:nowrap}
-.price small{font-size:.4em;margin:.2em .14em 0 0}
-.price.sm{font-size:52px}
-.pr2{display:flex;justify-content:space-around;align-items:flex-end;margin-top:30px;text-align:center}
-.pr2 i{display:block;margin-top:10px;color:#9DB6CC}
-.h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:660;font-size:27px;line-height:1.06;letter-spacing:-.03em}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:20px;border-radius:99px;background:linear-gradient(160deg,#FA8D25,#F26529);color:#fff;font:600 16px/1 "Figtree",sans-serif}
-.only .top,.only .sys:not(.show){display:none}
-</style>
-<link rel="stylesheet" href="systems.css">
-</head>
-<body>
-<p class="top">Type - pick one:<b>T1</b><b>T2</b><b>T3</b><b>T4</b></p>
-<template id="tpl">
-  <div class="code"><b></b></div>
-  <div class="sc g-night">
-    <p class="eb">the country's network</p>
-    <h2 class="hd"><span class="ln lit w">We innovate.</span><br><span class="ln lit o k">Others follow.</span></h2>
-    <p class="bd">Calls, data and Home 5G on one number.</p>
-  </div>
-  <div class="sc g-orange">
-    <p class="eb">Bundles</p>
-    <div class="row">
-      <h2 class="hd"><span class="ln lit n">Turn the Q.</span><br><span class="ln lit n">Pick your</span><br><span class="ln lit w k">bundle.</span></h2>
-      <div class="seven"><span class="lit w num">7</span><i>Mbps</i></div>
-    </div>
-    <p class="bd">Spin to the size you need. The price follows.</p>
-  </div>
-  <div class="sc g-night dialsc">
-    <div class="dial"><span class="cap">12 GB · 30 days</span><span class="price"><small class="lit w">D</small><span class="lit w">1,400</span></span><span class="cap">Dial *83#</span></div>
-    <div class="pr2">
-      <div><span class="price sm"><small class="lit o">D</small><span class="lit o k">2,500</span></span><i>Home 5G</i></div>
-      <div><span class="price sm"><span class="lit w">100</span></span><i>Mbps</i></div>
-    </div>
-  </div>
-  <div class="sc g-night">
-    <p class="eb">New prefix</p>
-    <h3 class="h3"><span class="lit w q">Your number,</span><br><span class="lit o k">now with 83.</span></h3>
-    <p class="bd">Keep your number. Tell your people once. Body text carries no light at all.</p>
-    <span class="btn">See the bundles</span>
-  </div>
-</template>
-<script>
-var tpl=document.getElementById('tpl'),one=location.hash.slice(1);
-['T1','T2','T3','T4'].forEach(function(c){
-  var s=document.createElement('section');s.className='sys '+c+(c===one?' show':'');s.id=c;
-  s.appendChild(tpl.content.cloneNode(true));s.querySelector('.code b').textContent=c;document.body.appendChild(s);
-});
-if(one)document.body.classList.add('only');
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.45});
-  document.querySelectorAll('.sc').forEach(function(n){io.observe(n)});
-}
-</script>
-</body>
-</html>
+body{margin:0;background:#050b14;color:#fff;font-family:"Satoshi",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{padding:22px 20px 6px;font:500 13px "Satoshi";letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.n{display:flex;align-items:baseline;gap:10px;padding:26px 20px 12px;font:700 15px "Satoshi";letter-spacing:.02em}
+.n b{font-size:26px;color:#FF8A1E}
+.n span{color:rgba(255,255,255,.6);font-weight:500}
+.night{position:relative;overflow:hidden;padding:34px 22px 30px;background:radial-gradient(90% 60% at 85% 0%,rgba(255,138,30,.28),rgba(255,138,30,0) 60%),radial-gradient(120% 90% at 20% 0,#0f3b63 0,#08243f 50%,#04152a 100%)}
+.orange{padding:26px 22px 28px;background:linear-gradient(160deg,#FA8D25,#F26529)}
+.eye{font:700 11.5px "Satoshi";letter-spacing:.22em;text-transform:uppercase;color:#FFB066;margin:0 0 16px}
+.lead{font:500 16.5px/1.45 "Satoshi";color:rgba(255,255,255,.78);margin:16px 0 0;max-width:30ch}
+.price{margin:26px 0 0;display:flex;align-items:baseline;gap:8px}
+.price small{font:700 12px "Satoshi";letter-spacing:.16em;color:rgba(255,255,255,.7)}
+h1,h2,.p{margin:0;color:#fff}
+/* THE CLEAN WHITE GLOW - solid white letter, a thin soft white light, no haze */
+.glow{text-shadow:0 0 1px rgba(255,255,255,.55),0 0 .09em rgba(255,255,255,.38),0 0 .32em rgba(255,255,255,.16)}
+/* 1 Clash Display */
+.f1 h1{font:600 44px/.98 "Clash Display";letter-spacing:-.01em}.f1 h2{font:600 34px/1 "Clash Display"}.f1 .p{font:600 50px/1 "Clash Display";letter-spacing:-.01em}
+/* 2 Satoshi */
+.f2 h1{font:700 49px/.98 "Satoshi";letter-spacing:-.045em}.f2 h2{font:700 34px/1 "Satoshi";letter-spacing:-.04em}.f2 .p{font:700 56px/1 "Satoshi";letter-spacing:-.05em}
+/* 3 Instrument Serif */
+.f3 h1{font:400 60px/.94 "Instrument Serif";letter-spacing:-.015em}.f3 h1 i,.f3 h2 i{font-style:italic}.f3 h2{font:400 42px/.98 "Instrument Serif"}.f3 .p{font:400 64px/1 "Instrument Serif"}
+/* 4 Unbounded */
+.f4 h1{font:600 37px/1.04 "Unbounded";letter-spacing:-.035em}.f4 h2{font:600 26px/1.08 "Unbounded";letter-spacing:-.03em}.f4 .p{font:600 44px/1 "Unbounded";letter-spacing:-.04em}
+/* 5 Cabinet Grotesk */
+.f5 h1{font:800 52px/.96 "Cabinet Grotesk";letter-spacing:-.03em}.f5 h2{font:800 36px/1 "Cabinet Grotesk";letter-spacing:-.025em}.f5 .p{font:800 58px/1 "Cabinet Grotesk";letter-spacing:-.03em}
+.foot{padding:30px 20px 60px;font:500 14px/1.5 "Satoshi";color:rgba(255,255,255,.6)}
+</style></head><body>
+<div class="top">Orbit · 5 new fonts · clean white glow</div>
+
+<section class="f1"><div class="n"><b>1</b> Clash Display <span>· bold, sharp, tech</span></div>
+<div class="night"><p class="eye">Orbit</p><h1 class="glow">We innovate.<br>Others follow.</h1><p class="lead">5G, fibre, bundles, power and money. One network that got there first.</p><div class="price"><span class="p glow">$200</span><small>/ MONTH</small></div></div>
+<div class="orange"><h2 class="glow">Turn the Q.<br>Pick your bundle.</h2></div></section>
+
+<section class="f2"><div class="n"><b>2</b> Satoshi <span>· clean, Apple-like</span></div>
+<div class="night"><p class="eye">Orbit</p><h1 class="glow">We innovate.<br>Others follow.</h1><p class="lead">5G, fibre, bundles, power and money. One network that got there first.</p><div class="price"><span class="p glow">$200</span><small>/ MONTH</small></div></div>
+<div class="orange"><h2 class="glow">Turn the Q.<br>Pick your bundle.</h2></div></section>
+
+<section class="f3"><div class="n"><b>3</b> Instrument Serif <span>· luxury, editorial</span></div>
+<div class="night"><p class="eye">Orbit</p><h1 class="glow">We innovate.<br><i>Others follow.</i></h1><p class="lead">5G, fibre, bundles, power and money. One network that got there first.</p><div class="price"><span class="p glow">$200</span><small>/ MONTH</small></div></div>
+<div class="orange"><h2 class="glow">Turn the Q.<br><i>Pick your bundle.</i></h2></div></section>
+
+<section class="f4"><div class="n"><b>4</b> Unbounded <span>· wide, futuristic 5G</span></div>
+<div class="night"><p class="eye">Orbit</p><h1 class="glow">We innovate.<br>Others follow.</h1><p class="lead">5G, fibre, bundles, power and money. One network that got there first.</p><div class="price"><span class="p glow">$200</span><small>/ MONTH</small></div></div>
+<div class="orange"><h2 class="glow">Turn the Q.<br>Pick your bundle.</h2></div></section>
+
+<section class="f5"><div class="n"><b>5</b> Cabinet Grotesk <span>· strong, confident</span></div>
+<div class="night"><p class="eye">Orbit</p><h1 class="glow">We innovate.<br>Others follow.</h1><p class="lead">5G, fibre, bundles, power and money. One network that got there first.</p><div class="price"><span class="p glow">$200</span><small>/ MONTH</small></div></div>
+<div class="orange"><h2 class="glow">Turn the Q.<br>Pick your bundle.</h2></div></section>
+
+<div class="foot">Write the number (1-5). It goes on the whole site with this glow.</div>
+</body></html>

@@ -29,8 +29,8 @@
         { price: '1,400', data: 'Unlimited', say: 'Unlimited data', valid: '3 Days' },
         { price: '3,300', data: 'Unlimited', say: 'Unlimited data', valid: '7 Days' }
       ] },
-    { key: 'senegal', tab: 'Roaming', name: 'Senegal Roaming Pack', kind: 'Your Orbit line in Senegal', code: '*343#', then: 'then choose 5',
-      note: 'Stay connected whenever you’re in Senegal. The two biggest packs add minutes and SMS.',
+    { key: 'the border', tab: 'Roaming', name: 'The border Roaming Pack', kind: 'Your Orbit line in The border', code: '*343#', then: 'then choose 5',
+      note: 'Stay connected whenever you’re in The border. The two biggest packs add minutes and SMS.',
       head: ['Price', 'Bundle', 'Valid'],
       items: [
         { price: '45', data: '100MB', valid: '3 Days' },
@@ -249,7 +249,7 @@
         if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); i = (i + (k === 'ArrowRight' ? 1 : DIAL.length - 1)) % DIAL.length; setFamily(DIAL[i].key); var b = tabs.querySelector('[data-fam="' + DIAL[i].key + '"]'); if (b) b.focus(); }
       });
     })();
-    /* a link anywhere on the page can set the dial:  <a href="#bundles" data-bd-fam="senegal"> */
+    /* a link anywhere on the page can set the dial:  <a href="#bundles" data-bd-fam="the border"> */
     d.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[data-bd-fam]') : null;
       if (a) setFamily(a.getAttribute('data-bd-fam'), true);

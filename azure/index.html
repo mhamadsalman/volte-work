@@ -1109,7 +1109,7 @@ setTimeout(go,1700);
         <div class="walkline" data-r><b>900 m</b><span>to the coast beach: about 12 minutes on foot.</span></div></div>
       <div class="dialbox" id="dialbox" data-r>
         <div class="dialhd"><p class="t">Everything within 20 minutes by car.</p><div class="cnt"><b id="dCnt">20 min</b><span id="dCntL">from The Azure</span></div></div>
-        <div class="dial" id="dial" role="img" aria-label="A 20-minute dial, by car from The Azure: the coast beach 2 minutes (900 m on foot), Kotu 5, 7,  8,  15,  International Airport 20 minutes.">
+        <div class="dial" id="dial" role="img" aria-label="A 20-minute dial, by car from The Azure: the coast beach 2 minutes (900 m on foot), Coral bay 5, 7,  8,  15,  International Airport 20 minutes.">
           <svg id="dsvg" aria-hidden="true"></svg>
           <div class="ph map" id="dph"><img src="img/dial-map.svg" alt="" width="600" height="600"></div>
           <div class="me" id="dme">The Azure</div>
@@ -1295,7 +1295,7 @@ addEventListener("scroll",function(){Q("#hdr").classList.toggle("solid",scrollY>
 /* ---------- THE 20-MINUTE DIAL: one sweep 0 -> 20 min, each place lights at its minute, ends settled; tap to play again ---------- */
 (function(){var box=Q("#dial"), svg=Q("#dsvg"), ph=Q("#dph"), me=Q("#dme"), cnt=Q("#dCnt"), cntL=Q("#dCntL"), NS="http://www.w3.org/2000/svg";
   /* minutes by car without traffic (OSRM, live/map/routes.json) */
-  var PL=[{m:2,n:"the coast<br>beach",s:"2 min",f:"the coast beach"},{m:5,n:"Kotu",s:"5 min",f:"Kotu"},{m:7,n:"Main avenue",s:"7 min",f:""},{m:8,n:"",s:"8 min",f:""},{m:15,n:"",s:"15 min",f:""},{m:20,n:"Airport",s:"20 min",f:"the airport"}];
+  var PL=[{m:2,n:"the coast<br>beach",s:"2 min",f:"the coast beach"},{m:5,n:"Coral bay",s:"5 min",f:"Coral bay"},{m:7,n:"Main avenue",s:"7 min",f:""},{m:8,n:"",s:"8 min",f:""},{m:15,n:"",s:"15 min",f:""},{m:20,n:"Airport",s:"20 min",f:"the airport"}];
   var W,H,cx,cy,R,rp,els=[],sweep,hand,tip,state={v:0},tl=null,played=false,lit=-1,rest=true,car={v:0,back:false},idle=null,seen=false;
   function el(t,a,p){var e=document.createElementNS(NS,t); for(var k in a)e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e}
   function ang(m){return m/20*Math.PI*2-Math.PI/2}

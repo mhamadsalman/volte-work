@@ -1,5 +1,5 @@
 /* NINE round 3 - «a walk from your hotel», as a race: three padel balls walk the real OSRM foot routes from the Main avenue Beach
-   Hotel, the Palma Rima and The strip Beach Club at walking pace (1 min = 0.16 s), bouncing like a ball dribbled down the road;
+   Hotel, the Palm rise and The strip Beach Club at walking pace (1 min = 0.16 s), bouncing like a ball dribbled down the road;
    each lands on the NINE court, hits the back glass (the glass flashes, the glass sound, «off the glass» counts) and rests.
    Starts by itself when the map is on screen, once; «Race them again» replays. Only transforms on small SVG groups. */
 (function (W) {

@@ -18,7 +18,7 @@ document.title=B;})();</script>
 <meta name="build" content="1205u5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verde Pharmacy ·  ·  since 1998</title>
-<meta name="description" content="Verde Pharmacy, 11 : a pharmacy since 1998 and the family pharmacy of Meridian hospital in , with branches at Westfield,  and . Find your medicine and send your prescription on WhatsApp, .">
+<meta name="description" content="Verde Pharmacy, 11 : a pharmacy since 1998 and the family pharmacy of Meridian hospital in , with branches at West junction,  and . Find your medicine and send your prescription on WhatsApp, .">
 <meta name="theme-color" content="#f5f3e8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Verde Pharmacy">
@@ -819,10 +819,10 @@ details[open] p{animation:fup .45s var(--ease) both}
 
 <section class="band sheet-s" id="branches" style="background:var(--bg)">
   <div class="wrap">
-    <div class="head rv"><div><p class="eb"><i></i>Branches</p><h2>Four branches, from to </h2></div><p class="lede">Our head office on in , Westfield Junction,  and . Tap a branch to call it or get directions, or let your phone find the nearest one.</p></div>
+    <div class="head rv"><div><p class="eb"><i></i>Branches</p><h2>Four branches, from to </h2></div><p class="lede">Our head office on in , West junction Junction,  and . Tap a branch to call it or get directions, or let your phone find the nearest one.</p></div>
     <div class="dl-g">
       <div class="mapc rv">
-        <svg id="map" role="group" aria-label="Map of the Verde branches: head office and Westfield Junction in ,  and , with Meridian hospital in "></svg>
+        <svg id="map" role="group" aria-label="Map of the Verde branches: head office and West junction Junction in ,  and , with Meridian hospital in "></svg>
         <div class="map-f"><button class="btn btn-ink" id="locate" type="button"><svg aria-hidden="true"><use href="#i-loc"/></svg>Use my location</button><p id="loc-msg" aria-live="polite">Your location stays on your phone. Pins are a guide; Directions opens Google Maps.</p></div>
       </div>
       <div class="bl" id="bl"></div>
@@ -931,7 +931,7 @@ details[open] p{animation:fup .45s var(--ease) both}
     <div class="faq-g">
       <div class="faq rv">
         <details><summary>Where is Verde Pharmacy on ?</summary><p>Our head office is at 11  (PO Box 2972). Call the 24-hour lineor , or send a WhatsApp message to . Tap Directions in the branches section to open it in Google Maps.</p></details>
-        <details><summary>Where are the other Verde branches?</summary><p>Besides we are at Westfield Junction on Kombo Sillah Drive (), on  High Road next to Western Union (), and in . For , call or WhatsApp the head office.</p></details>
+        <details><summary>Where are the other Verde branches?</summary><p>Besides we are at West junction Junction on Bay Sillah Drive (), on  High Road next to Western Union (), and in . For , call or WhatsApp the head office.</p></details>
         <details><summary>Can I get my medicine delivered ?</summary><p>Send your list or prescription on WhatsApp to and tell us your area. We tell you whether we can deliver to you, or we have it ready at the branch nearest you.</p></details>
         <details><summary>How do I send my prescription?</summary><p>Take a clear photo of the whole prescription and send it on WhatsApp with your name and the branch where you want to collect. Our pharmacist checks it and replies with what we have. Bring the original when you collect, or send someone with it.</p></details>
         <details><summary>Can I check if you have a medicine before I travel?</summary><p>Yes. Type it in Find your medicine on this page, or send the name on WhatsApp. Our pharmacist confirms what is on the shelf and which branch has it.</p></details>
@@ -1459,7 +1459,7 @@ details[open] p{animation:fup .45s var(--ease) both}
   /* branches */
   const B = [
     {id: "main avenue", n: "", tag: "Head office", lat: 13.4470, lon: -16.6812, addr: "11  · PO Box 2972", tel: [["", ""], ["", ""], ["", ""]], wa: true, q: "Verde Pharmacy 11  "},
-    {id: "westfield", n: "Westfield Junction", lat: 13.4410, lon: -16.6790, addr: "Kombo Sillah Drive, Westfield", tel: [["", ""]], q: "Verde Pharmacy Westfield Kombo Sillah Drive "},
+    {id: "west junction", n: "West junction Junction", lat: 13.4410, lon: -16.6790, addr: "Bay Sillah Drive, West junction", tel: [["", ""]], q: "Verde Pharmacy West junction Bay Sillah Drive "},
     {id: "the strip", n: "", lat: 13.4372, lon: -16.7196, addr: " High Road, next to Western Union, before the turn to Appletrees school", tel: [["", ""]], q: "Verde Pharmacy  "},
     {id: "westside", n: "", lat: 13.3921, lon: -16.7426, addr: ". For directions and stock, call or WhatsApp the head office.", tel: [], wa: true, q: "Verde Pharmacy  "}
   ];
@@ -1628,7 +1628,7 @@ details[open] p{animation:fup .45s var(--ease) both}
     [[13.4092,-16.7287],[13.4000,-16.7356],[13.3921,-16.7426],[13.3800,-16.7562],[13.3650,-16.7722]],
     [[13.4385,-16.6795],[13.4392,-16.6950],[13.4386,-16.7080],[13.4385,-16.7222]]
   ];
-  const TOWNS = [["Kotu", 13.4590, -16.7025], ["", 13.4300, -16.6700], ["Bijilo", 13.4215, -16.7300], ["", 13.4020, -16.7215]];
+  const TOWNS = [["Coral bay", 13.4590, -16.7025], ["", 13.4300, -16.6700], ["Seaview", 13.4215, -16.7300], ["", 13.4020, -16.7215]];
   let you = null, sel = -1;
   const drawMap = () => {
     const W = map.clientWidth, H = map.clientHeight;
@@ -1658,7 +1658,7 @@ details[open] p{animation:fup .45s var(--ease) both}
     const med = `<g class="med"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="#fff" stroke="#4f7a2e" stroke-width="2"/><path d="M${(mx - 4).toFixed(1)} ${my.toFixed(1)}h8M${mx.toFixed(1)} ${(my - 4).toFixed(1)}v8" stroke="#4f7a2e" stroke-width="2" stroke-linecap="round"/><text x="${(mx + 14).toFixed(1)}" y="${(my + 4.5).toFixed(1)}">${MED.n}</text></g>`;
     const pins = B.map((b, i) => {
       const x = X(b.lon), y = Y(b.lat);
-      const lab = b.n === "Westfield Junction" ? "Westfield" : b.n, left = x + 22 + lab.length * 8 > W - 8;
+      const lab = b.n === "West junction Junction" ? "West junction" : b.n, left = x + 22 + lab.length * 8 > W - 8;
       return `<g class="pin${i === sel ? " on" : ""}" data-b="${i}" role="button" tabindex="0" aria-label="${esc(b.n)} branch"><circle class="halo" cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="20"/><g class="pb"><path d="M${x.toFixed(1)} ${(y + 1).toFixed(1)}c0 0-15-13.5-15-25 0-8.3 6.7-15 15-15s15 6.7 15 15c0 11.5-15 25-15 25z" fill="${i === sel ? "#4f7a2e" : "#173b26"}"/><text x="${x.toFixed(1)}" y="${(y - 19.5).toFixed(1)}" text-anchor="middle" style="fill:#fff;stroke:none;font:700 13px Manrope,sans-serif">${i + 1}</text></g><text class="pl" x="${(x + (left ? -22 : 22)).toFixed(1)}" y="${(y - 12).toFixed(1)}" text-anchor="${left ? "end" : "start"}">${esc(lab)}</text></g>`;
     }).join("");
     let me = "";
